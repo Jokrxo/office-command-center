@@ -9,50 +9,414 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as AppTrainingRouteImport } from './routes/_app.training'
+import { Route as AppRegistersRouteImport } from './routes/_app.registers'
+import { Route as AppQueriesRouteImport } from './routes/_app.queries'
+import { Route as AppPerformanceRouteImport } from './routes/_app.performance'
+import { Route as AppObjectivesRouteImport } from './routes/_app.objectives'
+import { Route as AppMeetingsRouteImport } from './routes/_app.meetings'
+import { Route as AppIctRouteImport } from './routes/_app.ict'
+import { Route as AppFlagshipsRouteImport } from './routes/_app.flagships'
+import { Route as AppEmployeesRouteImport } from './routes/_app.employees'
+import { Route as AppCredentialsRouteImport } from './routes/_app.credentials'
+import { Route as AppClaimsRouteImport } from './routes/_app.claims'
+import { Route as AppCallsRouteImport } from './routes/_app.calls'
+import { Route as AppBudgetRouteImport } from './routes/_app.budget'
+import { Route as AppAuditRouteImport } from './routes/_app.audit'
+import { Route as AppActionsRouteImport } from './routes/_app.actions'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTrainingRoute = AppTrainingRouteImport.update({
+  id: '/training',
+  path: '/training',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRegistersRoute = AppRegistersRouteImport.update({
+  id: '/registers',
+  path: '/registers',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQueriesRoute = AppQueriesRouteImport.update({
+  id: '/queries',
+  path: '/queries',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPerformanceRoute = AppPerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppObjectivesRoute = AppObjectivesRouteImport.update({
+  id: '/objectives',
+  path: '/objectives',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMeetingsRoute = AppMeetingsRouteImport.update({
+  id: '/meetings',
+  path: '/meetings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIctRoute = AppIctRouteImport.update({
+  id: '/ict',
+  path: '/ict',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFlagshipsRoute = AppFlagshipsRouteImport.update({
+  id: '/flagships',
+  path: '/flagships',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEmployeesRoute = AppEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCredentialsRoute = AppCredentialsRouteImport.update({
+  id: '/credentials',
+  path: '/credentials',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClaimsRoute = AppClaimsRouteImport.update({
+  id: '/claims',
+  path: '/claims',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCallsRoute = AppCallsRouteImport.update({
+  id: '/calls',
+  path: '/calls',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBudgetRoute = AppBudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuditRoute = AppAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppActionsRoute = AppActionsRouteImport.update({
+  id: '/actions',
+  path: '/actions',
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/auth': typeof AuthRoute
+  '/actions': typeof AppActionsRoute
+  '/audit': typeof AppAuditRoute
+  '/budget': typeof AppBudgetRoute
+  '/calls': typeof AppCallsRoute
+  '/claims': typeof AppClaimsRoute
+  '/credentials': typeof AppCredentialsRoute
+  '/employees': typeof AppEmployeesRoute
+  '/flagships': typeof AppFlagshipsRoute
+  '/ict': typeof AppIctRoute
+  '/meetings': typeof AppMeetingsRoute
+  '/objectives': typeof AppObjectivesRoute
+  '/performance': typeof AppPerformanceRoute
+  '/queries': typeof AppQueriesRoute
+  '/registers': typeof AppRegistersRoute
+  '/training': typeof AppTrainingRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/actions': typeof AppActionsRoute
+  '/audit': typeof AppAuditRoute
+  '/budget': typeof AppBudgetRoute
+  '/calls': typeof AppCallsRoute
+  '/claims': typeof AppClaimsRoute
+  '/credentials': typeof AppCredentialsRoute
+  '/employees': typeof AppEmployeesRoute
+  '/flagships': typeof AppFlagshipsRoute
+  '/ict': typeof AppIctRoute
+  '/meetings': typeof AppMeetingsRoute
+  '/objectives': typeof AppObjectivesRoute
+  '/performance': typeof AppPerformanceRoute
+  '/queries': typeof AppQueriesRoute
+  '/registers': typeof AppRegistersRoute
+  '/training': typeof AppTrainingRoute
+  '/': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_app/actions': typeof AppActionsRoute
+  '/_app/audit': typeof AppAuditRoute
+  '/_app/budget': typeof AppBudgetRoute
+  '/_app/calls': typeof AppCallsRoute
+  '/_app/claims': typeof AppClaimsRoute
+  '/_app/credentials': typeof AppCredentialsRoute
+  '/_app/employees': typeof AppEmployeesRoute
+  '/_app/flagships': typeof AppFlagshipsRoute
+  '/_app/ict': typeof AppIctRoute
+  '/_app/meetings': typeof AppMeetingsRoute
+  '/_app/objectives': typeof AppObjectivesRoute
+  '/_app/performance': typeof AppPerformanceRoute
+  '/_app/queries': typeof AppQueriesRoute
+  '/_app/registers': typeof AppRegistersRoute
+  '/_app/training': typeof AppTrainingRoute
+  '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/actions'
+    | '/audit'
+    | '/budget'
+    | '/calls'
+    | '/claims'
+    | '/credentials'
+    | '/employees'
+    | '/flagships'
+    | '/ict'
+    | '/meetings'
+    | '/objectives'
+    | '/performance'
+    | '/queries'
+    | '/registers'
+    | '/training'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/auth'
+    | '/actions'
+    | '/audit'
+    | '/budget'
+    | '/calls'
+    | '/claims'
+    | '/credentials'
+    | '/employees'
+    | '/flagships'
+    | '/ict'
+    | '/meetings'
+    | '/objectives'
+    | '/performance'
+    | '/queries'
+    | '/registers'
+    | '/training'
+    | '/'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/auth'
+    | '/_app/actions'
+    | '/_app/audit'
+    | '/_app/budget'
+    | '/_app/calls'
+    | '/_app/claims'
+    | '/_app/credentials'
+    | '/_app/employees'
+    | '/_app/flagships'
+    | '/_app/ict'
+    | '/_app/meetings'
+    | '/_app/objectives'
+    | '/_app/performance'
+    | '/_app/queries'
+    | '/_app/registers'
+    | '/_app/training'
+    | '/_app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/training': {
+      id: '/_app/training'
+      path: '/training'
+      fullPath: '/training'
+      preLoaderRoute: typeof AppTrainingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/registers': {
+      id: '/_app/registers'
+      path: '/registers'
+      fullPath: '/registers'
+      preLoaderRoute: typeof AppRegistersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/queries': {
+      id: '/_app/queries'
+      path: '/queries'
+      fullPath: '/queries'
+      preLoaderRoute: typeof AppQueriesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/performance': {
+      id: '/_app/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof AppPerformanceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/objectives': {
+      id: '/_app/objectives'
+      path: '/objectives'
+      fullPath: '/objectives'
+      preLoaderRoute: typeof AppObjectivesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/meetings': {
+      id: '/_app/meetings'
+      path: '/meetings'
+      fullPath: '/meetings'
+      preLoaderRoute: typeof AppMeetingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ict': {
+      id: '/_app/ict'
+      path: '/ict'
+      fullPath: '/ict'
+      preLoaderRoute: typeof AppIctRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/flagships': {
+      id: '/_app/flagships'
+      path: '/flagships'
+      fullPath: '/flagships'
+      preLoaderRoute: typeof AppFlagshipsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/employees': {
+      id: '/_app/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof AppEmployeesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/credentials': {
+      id: '/_app/credentials'
+      path: '/credentials'
+      fullPath: '/credentials'
+      preLoaderRoute: typeof AppCredentialsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/claims': {
+      id: '/_app/claims'
+      path: '/claims'
+      fullPath: '/claims'
+      preLoaderRoute: typeof AppClaimsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/calls': {
+      id: '/_app/calls'
+      path: '/calls'
+      fullPath: '/calls'
+      preLoaderRoute: typeof AppCallsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/budget': {
+      id: '/_app/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof AppBudgetRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/audit': {
+      id: '/_app/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof AppAuditRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/actions': {
+      id: '/_app/actions'
+      path: '/actions'
+      fullPath: '/actions'
+      preLoaderRoute: typeof AppActionsRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
+interface AppRouteChildren {
+  AppActionsRoute: typeof AppActionsRoute
+  AppAuditRoute: typeof AppAuditRoute
+  AppBudgetRoute: typeof AppBudgetRoute
+  AppCallsRoute: typeof AppCallsRoute
+  AppClaimsRoute: typeof AppClaimsRoute
+  AppCredentialsRoute: typeof AppCredentialsRoute
+  AppEmployeesRoute: typeof AppEmployeesRoute
+  AppFlagshipsRoute: typeof AppFlagshipsRoute
+  AppIctRoute: typeof AppIctRoute
+  AppMeetingsRoute: typeof AppMeetingsRoute
+  AppObjectivesRoute: typeof AppObjectivesRoute
+  AppPerformanceRoute: typeof AppPerformanceRoute
+  AppQueriesRoute: typeof AppQueriesRoute
+  AppRegistersRoute: typeof AppRegistersRoute
+  AppTrainingRoute: typeof AppTrainingRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppActionsRoute: AppActionsRoute,
+  AppAuditRoute: AppAuditRoute,
+  AppBudgetRoute: AppBudgetRoute,
+  AppCallsRoute: AppCallsRoute,
+  AppClaimsRoute: AppClaimsRoute,
+  AppCredentialsRoute: AppCredentialsRoute,
+  AppEmployeesRoute: AppEmployeesRoute,
+  AppFlagshipsRoute: AppFlagshipsRoute,
+  AppIctRoute: AppIctRoute,
+  AppMeetingsRoute: AppMeetingsRoute,
+  AppObjectivesRoute: AppObjectivesRoute,
+  AppPerformanceRoute: AppPerformanceRoute,
+  AppQueriesRoute: AppQueriesRoute,
+  AppRegistersRoute: AppRegistersRoute,
+  AppTrainingRoute: AppTrainingRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
