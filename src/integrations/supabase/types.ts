@@ -14,16 +14,316 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      actions: {
+        Row: {
+          activity: string
+          area: string | null
+          completion_date: string | null
+          created_at: string
+          created_by: string | null
+          department: string | null
+          due_date: string | null
+          id: string
+          objective: string | null
+          responsibility: string | null
+          risk_rating: Database["public"]["Enums"]["priority_level"] | null
+          status: Database["public"]["Enums"]["action_status"]
+          updated_at: string
+        }
+        Insert: {
+          activity: string
+          area?: string | null
+          completion_date?: string | null
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          due_date?: string | null
+          id?: string
+          objective?: string | null
+          responsibility?: string | null
+          risk_rating?: Database["public"]["Enums"]["priority_level"] | null
+          status?: Database["public"]["Enums"]["action_status"]
+          updated_at?: string
+        }
+        Update: {
+          activity?: string
+          area?: string | null
+          completion_date?: string | null
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          due_date?: string | null
+          id?: string
+          objective?: string | null
+          responsibility?: string | null
+          risk_rating?: Database["public"]["Enums"]["priority_level"] | null
+          status?: Database["public"]["Enums"]["action_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      audit_log: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          module: string
+          new_value: Json | null
+          old_value: Json | null
+          record_id: string | null
+          user_email: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          module: string
+          new_value?: Json | null
+          old_value?: Json | null
+          record_id?: string | null
+          user_email?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          module?: string
+          new_value?: Json | null
+          old_value?: Json | null
+          record_id?: string | null
+          user_email?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      call_logs: {
+        Row: {
+          call_datetime: string
+          caller_name: string
+          caller_number: string | null
+          created_at: string
+          id: string
+          logged_by: string | null
+          looking_for: string | null
+          message: string | null
+          remarks: string | null
+          response_status: string
+          updated_at: string
+        }
+        Insert: {
+          call_datetime?: string
+          caller_name: string
+          caller_number?: string | null
+          created_at?: string
+          id?: string
+          logged_by?: string | null
+          looking_for?: string | null
+          message?: string | null
+          remarks?: string | null
+          response_status?: string
+          updated_at?: string
+        }
+        Update: {
+          call_datetime?: string
+          caller_name?: string
+          caller_number?: string | null
+          created_at?: string
+          id?: string
+          logged_by?: string | null
+          looking_for?: string | null
+          message?: string | null
+          remarks?: string | null
+          response_status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      performance_entries: {
+        Row: {
+          actual: number
+          created_at: string
+          employee_name: string
+          id: string
+          metric_name: string
+          notes: string | null
+          period: string
+          target: number
+        }
+        Insert: {
+          actual?: number
+          created_at?: string
+          employee_name: string
+          id?: string
+          metric_name: string
+          notes?: string | null
+          period: string
+          target?: number
+        }
+        Update: {
+          actual?: number
+          created_at?: string
+          employee_name?: string
+          id?: string
+          metric_name?: string
+          notes?: string | null
+          period?: string
+          target?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      queries: {
+        Row: {
+          assigned_to: string | null
+          category: string
+          client_contact: string | null
+          client_name: string
+          created_at: string
+          created_by: string | null
+          description: string
+          escalated: boolean
+          id: string
+          internal_notes: string | null
+          priority: Database["public"]["Enums"]["priority_level"]
+          query_number: number
+          resolved_at: string | null
+          status: Database["public"]["Enums"]["query_status"]
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          category: string
+          client_contact?: string | null
+          client_name: string
+          created_at?: string
+          created_by?: string | null
+          description: string
+          escalated?: boolean
+          id?: string
+          internal_notes?: string | null
+          priority?: Database["public"]["Enums"]["priority_level"]
+          query_number?: number
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["query_status"]
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          category?: string
+          client_contact?: string | null
+          client_name?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          escalated?: boolean
+          id?: string
+          internal_notes?: string | null
+          priority?: Database["public"]["Enums"]["priority_level"]
+          query_number?: number
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["query_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      query_comments: {
+        Row: {
+          author_id: string | null
+          body: string
+          created_at: string
+          id: string
+          query_id: string
+        }
+        Insert: {
+          author_id?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          query_id: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          query_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "query_comments_query_id_fkey"
+            columns: ["query_id"]
+            isOneToOne: false
+            referencedRelation: "queries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      action_status: "not_started" | "in_progress" | "complete" | "on_hold"
+      app_role: "admin" | "manager" | "staff"
+      priority_level: "low" | "medium" | "high" | "critical"
+      query_status:
+        | "new"
+        | "in_progress"
+        | "waiting_on_client"
+        | "resolved"
+        | "closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +450,17 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      action_status: ["not_started", "in_progress", "complete", "on_hold"],
+      app_role: ["admin", "manager", "staff"],
+      priority_level: ["low", "medium", "high", "critical"],
+      query_status: [
+        "new",
+        "in_progress",
+        "waiting_on_client",
+        "resolved",
+        "closed",
+      ],
+    },
   },
 } as const
