@@ -274,7 +274,9 @@ function QueryDetailDialog({ query, onClose }: { query: Query; onClose: () => vo
           <div className="flex gap-2">
             <Textarea rows={2} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write a comment…" />
             <Button onClick={addComment}><Send className="h-4 w-4" /></Button>
-          </div>
+        </div>
+
+        <Attachments queryId={q.id} />
         </div>
       </DialogContent>
     </Dialog>
