@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Plus, MessageSquare, Flag, Send } from "lucide-react";
 import { format } from "date-fns";
+import { Attachments } from "@/components/Attachments";
 
 export const Route = createFileRoute("/_app/queries")({ component: QueriesPage });
 
