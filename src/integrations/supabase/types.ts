@@ -152,6 +152,45 @@ export type Database = {
         }
         Relationships: []
       }
+      budget_items: {
+        Row: {
+          allocated: number
+          category: string
+          created_at: string
+          created_by: string | null
+          department: string | null
+          description: string | null
+          id: string
+          period: string
+          spent: number
+          updated_at: string
+        }
+        Insert: {
+          allocated?: number
+          category: string
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          description?: string | null
+          id?: string
+          period: string
+          spent?: number
+          updated_at?: string
+        }
+        Update: {
+          allocated?: number
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          description?: string | null
+          id?: string
+          period?: string
+          spent?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       call_logs: {
         Row: {
           call_datetime: string
@@ -190,6 +229,312 @@ export type Database = {
           message?: string | null
           remarks?: string | null
           response_status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      claims: {
+        Row: {
+          amount: number | null
+          approved_on: string | null
+          approver: string | null
+          claim_type: string
+          claimant: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          status: string
+          submitted_on: string
+          updated_at: string
+        }
+        Insert: {
+          amount?: number | null
+          approved_on?: string | null
+          approver?: string | null
+          claim_type: string
+          claimant: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          status?: string
+          submitted_on?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number | null
+          approved_on?: string | null
+          approver?: string | null
+          claim_type?: string
+          claimant?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          status?: string
+          submitted_on?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      credentials: {
+        Row: {
+          category: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          last_rotated: string | null
+          notes: string | null
+          owner: string | null
+          system_name: string
+          updated_at: string
+          username: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          last_rotated?: string | null
+          notes?: string | null
+          owner?: string | null
+          system_name: string
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          last_rotated?: string | null
+          notes?: string | null
+          owner?: string | null
+          system_name?: string
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      employees: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          department: string | null
+          email: string | null
+          full_name: string
+          id: string
+          job_title: string | null
+          manager: string | null
+          phone: string | null
+          start_date: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          email?: string | null
+          full_name: string
+          id?: string
+          job_title?: string | null
+          manager?: string | null
+          phone?: string | null
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          job_title?: string | null
+          manager?: string | null
+          phone?: string | null
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      flagships: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          next_milestone: string | null
+          owner: string | null
+          progress: number
+          status: Database["public"]["Enums"]["generic_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          next_milestone?: string | null
+          owner?: string | null
+          progress?: number
+          status?: Database["public"]["Enums"]["generic_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          next_milestone?: string | null
+          owner?: string | null
+          progress?: number
+          status?: Database["public"]["Enums"]["generic_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ict_assets: {
+        Row: {
+          asset_tag: string
+          asset_type: string
+          assigned_to: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          model: string | null
+          notes: string | null
+          purchase_date: string | null
+          serial_number: string | null
+          status: string
+          updated_at: string
+          warranty_expires: string | null
+        }
+        Insert: {
+          asset_tag: string
+          asset_type: string
+          assigned_to?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          model?: string | null
+          notes?: string | null
+          purchase_date?: string | null
+          serial_number?: string | null
+          status?: string
+          updated_at?: string
+          warranty_expires?: string | null
+        }
+        Update: {
+          asset_tag?: string
+          asset_type?: string
+          assigned_to?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          model?: string | null
+          notes?: string | null
+          purchase_date?: string | null
+          serial_number?: string | null
+          status?: string
+          updated_at?: string
+          warranty_expires?: string | null
+        }
+        Relationships: []
+      }
+      meetings: {
+        Row: {
+          agenda: string | null
+          attendees: string[] | null
+          created_at: string
+          created_by: string | null
+          id: string
+          location: string | null
+          meeting_at: string
+          minutes: string | null
+          organizer: string | null
+          status: Database["public"]["Enums"]["generic_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          agenda?: string | null
+          attendees?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location?: string | null
+          meeting_at: string
+          minutes?: string | null
+          organizer?: string | null
+          status?: Database["public"]["Enums"]["generic_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          agenda?: string | null
+          attendees?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location?: string | null
+          meeting_at?: string
+          minutes?: string | null
+          organizer?: string | null
+          status?: Database["public"]["Enums"]["generic_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      objectives: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          department: string | null
+          description: string | null
+          id: string
+          owner: string | null
+          progress: number
+          status: Database["public"]["Enums"]["generic_status"]
+          target_date: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          description?: string | null
+          id?: string
+          owner?: string | null
+          progress?: number
+          status?: Database["public"]["Enums"]["generic_status"]
+          target_date?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          department?: string | null
+          description?: string | null
+          id?: string
+          owner?: string | null
+          progress?: number
+          status?: Database["public"]["Enums"]["generic_status"]
+          target_date?: string | null
+          title?: string
           updated_at?: string
         }
         Relationships: []
@@ -334,6 +679,87 @@ export type Database = {
           },
         ]
       }
+      registers: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          entry_date: string
+          entry_title: string
+          id: string
+          reference_no: string | null
+          register_name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          entry_date?: string
+          entry_title: string
+          id?: string
+          reference_no?: string | null
+          register_name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          entry_date?: string
+          entry_title?: string
+          id?: string
+          reference_no?: string | null
+          register_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      training: {
+        Row: {
+          certificate_url: string | null
+          course: string
+          created_at: string
+          created_by: string | null
+          employee: string
+          expires_on: string | null
+          id: string
+          notes: string | null
+          provider: string | null
+          status: Database["public"]["Enums"]["generic_status"]
+          training_date: string | null
+          updated_at: string
+        }
+        Insert: {
+          certificate_url?: string | null
+          course: string
+          created_at?: string
+          created_by?: string | null
+          employee: string
+          expires_on?: string | null
+          id?: string
+          notes?: string | null
+          provider?: string | null
+          status?: Database["public"]["Enums"]["generic_status"]
+          training_date?: string | null
+          updated_at?: string
+        }
+        Update: {
+          certificate_url?: string | null
+          course?: string
+          created_at?: string
+          created_by?: string | null
+          employee?: string
+          expires_on?: string | null
+          id?: string
+          notes?: string | null
+          provider?: string | null
+          status?: Database["public"]["Enums"]["generic_status"]
+          training_date?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -371,6 +797,13 @@ export type Database = {
     Enums: {
       action_status: "not_started" | "in_progress" | "complete" | "on_hold"
       app_role: "admin" | "manager" | "staff"
+      generic_status:
+        | "draft"
+        | "active"
+        | "in_progress"
+        | "on_hold"
+        | "completed"
+        | "cancelled"
       priority_level: "low" | "medium" | "high" | "critical"
       query_status:
         | "new"
@@ -507,6 +940,14 @@ export const Constants = {
     Enums: {
       action_status: ["not_started", "in_progress", "complete", "on_hold"],
       app_role: ["admin", "manager", "staff"],
+      generic_status: [
+        "draft",
+        "active",
+        "in_progress",
+        "on_hold",
+        "completed",
+        "cancelled",
+      ],
       priority_level: ["low", "medium", "high", "critical"],
       query_status: [
         "new",
