@@ -1,22 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppLayout } from "@/components/AppLayout";
-import { Card } from "@/components/ui/card";
-import { Construction } from "lucide-react";
+import { CrudModule } from "@/components/CrudModule";
 
-function makePlaceholder(title: string, description: string) {
-  return function Placeholder() {
-    return (
-      <AppLayout title={title}>
-        <Card className="p-12 text-center max-w-2xl mx-auto">
-          <Construction className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
-          <h2 className="text-lg font-semibold mb-2">{title}</h2>
-          <p className="text-sm text-muted-foreground">{description}</p>
-        </Card>
-      </AppLayout>
-    );
-  };
+export const Route = createFileRoute("/_app/objectives")({ component: ObjectivesPage });
+
+const STATUS_BADGE: Record<string, string> = {
+  active: "bg-primary/10 text-primary border-primary/20",
+  in_progress: "bg-chart-2/15 text-chart-2 border-chart-2/30",
+  on_hold: "bg-warning/15 text-warning-foreground border-warning/30",
+  completed: "bg-success/15 text-success border-success/30",
+  cancelled: "bg-muted text-muted-foreground",
+  draft: "bg-muted text-muted-foreground",
+};
+
+function ObjectivesPage() {
+  return (
+    <AppLayout title="Objectives">
+      <CrudModule
+        table="objectives"
+        title="Strategic Objectives"
+        description="Track organisational goals, owners and progress toward target dates."
+        searchableFields={["title", "owner", "department"]}
+        fields={[
+          { name: "title", label: "Objective", type: "text", required: true },
+          { name: "owner", label: "Owner", type: "text" },
+          { name: "department", label: "Department", type: "text" },
+          { name: "target_date", label: "Target date", type: "date" },
+          { name: "progress", label: "Progress (%)", type: "number" },
+          { name: "status", label: "Status", type: "select", badge: STATUS_BADGE,
+            options: [
+              { value: "draft", label: "Draft" },
+              { value: "active", label: "Active" },
+              { value: "in_progress", label: "In progress" },
+              { value: "on_hold", label: "On hold" },
+              { value: "completed", label: "Completed" },
+              { value: "cancelled", label: "Cancelled" },
+            ] },
+          { name: "description", label: "Description", type: "textarea", hideInTable: true },
+        ]}
+      />
+    </AppLayout>
+  );
 }
-
-export const Route = createFileRoute("/_app/objectives")({
-  component: makePlaceholder("Objectives", "Strategic objectives and goal tracking — coming next iteration."),
-});

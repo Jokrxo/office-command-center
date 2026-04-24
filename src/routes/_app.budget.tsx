@@ -1,16 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppLayout } from "@/components/AppLayout";
-import { Card } from "@/components/ui/card";
-import { Construction } from "lucide-react";
+import { CrudModule } from "@/components/CrudModule";
 
-export const Route = createFileRoute("/_app/budget")({
-  component: () => (
+export const Route = createFileRoute("/_app/budget")({ component: BudgetPage });
+
+function BudgetPage() {
+  return (
     <AppLayout title="Budget">
-      <Card className="p-12 text-center max-w-2xl mx-auto">
-        <Construction className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
-        <h2 className="text-lg font-semibold mb-2">Budget Management</h2>
-        <p className="text-sm text-muted-foreground">Plan, track & report on departmental spend.</p>
-      </Card>
+      <CrudModule
+        table="budget_items"
+        title="Budget Lines"
+        description="Track allocated vs spent across departments and budget periods."
+        searchableFields={["category", "department", "period", "description"]}
+        fields={[
+          { name: "category", label: "Category", type: "text", required: true },
+          { name: "department", label: "Department", type: "text" },
+          { name: "period", label: "Period", type: "text", required: true, placeholder: "e.g. FY2026 Q1" },
+          { name: "allocated", label: "Allocated", type: "number" },
+          { name: "spent", label: "Spent", type: "number" },
+          { name: "description", label: "Description", type: "textarea", hideInTable: true },
+        ]}
+      />
     </AppLayout>
-  ),
-});
+  );
+}
