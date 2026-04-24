@@ -1,21 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppLayout } from "@/components/AppLayout";
-import { Card } from "@/components/ui/card";
-import { Construction } from "lucide-react";
+import { CrudModule } from "@/components/CrudModule";
 
-function Placeholder({ title, description }: { title: string; description: string }) {
+export const Route = createFileRoute("/_app/meetings")({ component: MeetingsPage });
+
+function MeetingsPage() {
   return (
-    <AppLayout title={title}>
-      <Card className="p-12 text-center max-w-2xl mx-auto">
-        <Construction className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
-        <h2 className="text-lg font-semibold mb-2">{title}</h2>
-        <p className="text-sm text-muted-foreground">{description}</p>
-        <p className="text-xs text-muted-foreground mt-4">Schema-ready · pending UI build-out in next sprint.</p>
-      </Card>
+    <AppLayout title="Meetings">
+      <CrudModule
+        table="meetings"
+        title="Meetings & Minutes"
+        description="Schedule meetings, capture agendas and record minutes for the team."
+        searchableFields={["title", "organizer", "location"]}
+        defaultSort={{ column: "meeting_at", ascending: false }}
+        fields={[
+          { name: "title", label: "Title", type: "text", required: true },
+          { name: "meeting_at", label: "Date & time", type: "datetime", required: true },
+          { name: "location", label: "Location", type: "text", placeholder: "Boardroom / Teams" },
+          { name: "organizer", label: "Organiser", type: "text" },
+          { name: "agenda", label: "Agenda", type: "textarea", hideInTable: true },
+          { name: "minutes", label: "Minutes", type: "textarea", hideInTable: true },
+        ]}
+      />
     </AppLayout>
   );
 }
-
-export const Route = createFileRoute("/_app/meetings")({
-  component: () => <Placeholder title="Meetings" description="Meeting schedule, agendas and minutes." />,
-});
