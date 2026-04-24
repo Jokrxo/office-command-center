@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Plus, MessageSquare, Flag, Send } from "lucide-react";
 import { format } from "date-fns";
+import { Attachments } from "@/components/Attachments";
 
 export const Route = createFileRoute("/_app/queries")({ component: QueriesPage });
 
@@ -273,7 +274,9 @@ function QueryDetailDialog({ query, onClose }: { query: Query; onClose: () => vo
           <div className="flex gap-2">
             <Textarea rows={2} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write a comment…" />
             <Button onClick={addComment}><Send className="h-4 w-4" /></Button>
-          </div>
+        </div>
+
+        <Attachments queryId={q.id} />
         </div>
       </DialogContent>
     </Dialog>
