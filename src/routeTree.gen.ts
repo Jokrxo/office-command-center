@@ -16,6 +16,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TicketTokenRouteImport } from './routes/ticket.$token'
 import { Route as AppTrainingRouteImport } from './routes/_app.training'
+import { Route as AppTicketsRouteImport } from './routes/_app.tickets'
 import { Route as AppRegistersRouteImport } from './routes/_app.registers'
 import { Route as AppQueriesRouteImport } from './routes/_app.queries'
 import { Route as AppPerformanceRouteImport } from './routes/_app.performance'
@@ -31,6 +32,9 @@ import { Route as AppCallsRouteImport } from './routes/_app.calls'
 import { Route as AppBudgetRouteImport } from './routes/_app.budget'
 import { Route as AppAuditRouteImport } from './routes/_app.audit'
 import { Route as AppActionsRouteImport } from './routes/_app.actions'
+import { Route as AppAdminSlaRouteImport } from './routes/_app.admin.sla'
+import { Route as AppAdminFeedbackRouteImport } from './routes/_app.admin.feedback'
+import { Route as AppAdminFaqRouteImport } from './routes/_app.admin.faq'
 import { Route as ApiPublicHooksSlaTickRouteImport } from './routes/api/public/hooks/sla-tick'
 
 const FaqRoute = FaqRouteImport.update({
@@ -65,6 +69,11 @@ const TicketTokenRoute = TicketTokenRouteImport.update({
 const AppTrainingRoute = AppTrainingRouteImport.update({
   id: '/training',
   path: '/training',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTicketsRoute = AppTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRegistersRoute = AppRegistersRouteImport.update({
@@ -142,6 +151,21 @@ const AppActionsRoute = AppActionsRouteImport.update({
   path: '/actions',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminSlaRoute = AppAdminSlaRouteImport.update({
+  id: '/admin/sla',
+  path: '/admin/sla',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminFeedbackRoute = AppAdminFeedbackRouteImport.update({
+  id: '/admin/feedback',
+  path: '/admin/feedback',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminFaqRoute = AppAdminFaqRouteImport.update({
+  id: '/admin/faq',
+  path: '/admin/faq',
+  getParentRoute: () => AppRoute,
+} as any)
 const ApiPublicHooksSlaTickRoute = ApiPublicHooksSlaTickRouteImport.update({
   id: '/api/public/hooks/sla-tick',
   path: '/api/public/hooks/sla-tick',
@@ -168,8 +192,12 @@ export interface FileRoutesByFullPath {
   '/performance': typeof AppPerformanceRoute
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
+  '/tickets': typeof AppTicketsRoute
   '/training': typeof AppTrainingRoute
   '/ticket/$token': typeof TicketTokenRoute
+  '/admin/faq': typeof AppAdminFaqRoute
+  '/admin/feedback': typeof AppAdminFeedbackRoute
+  '/admin/sla': typeof AppAdminSlaRoute
   '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
 }
 export interface FileRoutesByTo {
@@ -192,8 +220,12 @@ export interface FileRoutesByTo {
   '/performance': typeof AppPerformanceRoute
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
+  '/tickets': typeof AppTicketsRoute
   '/training': typeof AppTrainingRoute
   '/ticket/$token': typeof TicketTokenRoute
+  '/admin/faq': typeof AppAdminFaqRoute
+  '/admin/feedback': typeof AppAdminFeedbackRoute
+  '/admin/sla': typeof AppAdminSlaRoute
   '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
 }
 export interface FileRoutesById {
@@ -218,8 +250,12 @@ export interface FileRoutesById {
   '/_app/performance': typeof AppPerformanceRoute
   '/_app/queries': typeof AppQueriesRoute
   '/_app/registers': typeof AppRegistersRoute
+  '/_app/tickets': typeof AppTicketsRoute
   '/_app/training': typeof AppTrainingRoute
   '/ticket/$token': typeof TicketTokenRoute
+  '/_app/admin/faq': typeof AppAdminFaqRoute
+  '/_app/admin/feedback': typeof AppAdminFeedbackRoute
+  '/_app/admin/sla': typeof AppAdminSlaRoute
   '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
 }
 export interface FileRouteTypes {
@@ -244,8 +280,12 @@ export interface FileRouteTypes {
     | '/performance'
     | '/queries'
     | '/registers'
+    | '/tickets'
     | '/training'
     | '/ticket/$token'
+    | '/admin/faq'
+    | '/admin/feedback'
+    | '/admin/sla'
     | '/api/public/hooks/sla-tick'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -268,8 +308,12 @@ export interface FileRouteTypes {
     | '/performance'
     | '/queries'
     | '/registers'
+    | '/tickets'
     | '/training'
     | '/ticket/$token'
+    | '/admin/faq'
+    | '/admin/feedback'
+    | '/admin/sla'
     | '/api/public/hooks/sla-tick'
   id:
     | '__root__'
@@ -293,8 +337,12 @@ export interface FileRouteTypes {
     | '/_app/performance'
     | '/_app/queries'
     | '/_app/registers'
+    | '/_app/tickets'
     | '/_app/training'
     | '/ticket/$token'
+    | '/_app/admin/faq'
+    | '/_app/admin/feedback'
+    | '/_app/admin/sla'
     | '/api/public/hooks/sla-tick'
   fileRoutesById: FileRoutesById
 }
@@ -357,6 +405,13 @@ declare module '@tanstack/react-router' {
       path: '/training'
       fullPath: '/training'
       preLoaderRoute: typeof AppTrainingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/tickets': {
+      id: '/_app/tickets'
+      path: '/tickets'
+      fullPath: '/tickets'
+      preLoaderRoute: typeof AppTicketsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/registers': {
@@ -464,6 +519,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppActionsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/admin/sla': {
+      id: '/_app/admin/sla'
+      path: '/admin/sla'
+      fullPath: '/admin/sla'
+      preLoaderRoute: typeof AppAdminSlaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/feedback': {
+      id: '/_app/admin/feedback'
+      path: '/admin/feedback'
+      fullPath: '/admin/feedback'
+      preLoaderRoute: typeof AppAdminFeedbackRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/faq': {
+      id: '/_app/admin/faq'
+      path: '/admin/faq'
+      fullPath: '/admin/faq'
+      preLoaderRoute: typeof AppAdminFaqRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/api/public/hooks/sla-tick': {
       id: '/api/public/hooks/sla-tick'
       path: '/api/public/hooks/sla-tick'
@@ -490,7 +566,11 @@ interface AppRouteChildren {
   AppPerformanceRoute: typeof AppPerformanceRoute
   AppQueriesRoute: typeof AppQueriesRoute
   AppRegistersRoute: typeof AppRegistersRoute
+  AppTicketsRoute: typeof AppTicketsRoute
   AppTrainingRoute: typeof AppTrainingRoute
+  AppAdminFaqRoute: typeof AppAdminFaqRoute
+  AppAdminFeedbackRoute: typeof AppAdminFeedbackRoute
+  AppAdminSlaRoute: typeof AppAdminSlaRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -509,7 +589,11 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerformanceRoute: AppPerformanceRoute,
   AppQueriesRoute: AppQueriesRoute,
   AppRegistersRoute: AppRegistersRoute,
+  AppTicketsRoute: AppTicketsRoute,
   AppTrainingRoute: AppTrainingRoute,
+  AppAdminFaqRoute: AppAdminFaqRoute,
+  AppAdminFeedbackRoute: AppAdminFeedbackRoute,
+  AppAdminSlaRoute: AppAdminSlaRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

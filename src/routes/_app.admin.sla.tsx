@@ -26,7 +26,7 @@ function SlaSettings() {
 
   const save = async () => {
     for (const [status, hours] of Object.entries(edits)) {
-      await supabase.from("ticket_status_config").update({ timeframe_hours: hours }).eq("status", status);
+      await supabase.from("ticket_status_config").update({ timeframe_hours: hours }).eq("status", status as "new");
     }
     setEdits({});
     toast.success("SLA timeframes saved");
