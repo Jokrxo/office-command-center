@@ -9,10 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ChatRouteImport } from './routes/chat'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as TicketTokenRouteImport } from './routes/ticket.$token'
 import { Route as AppTrainingRouteImport } from './routes/_app.training'
+import { Route as AppTicketsRouteImport } from './routes/_app.tickets'
 import { Route as AppRegistersRouteImport } from './routes/_app.registers'
 import { Route as AppQueriesRouteImport } from './routes/_app.queries'
 import { Route as AppPerformanceRouteImport } from './routes/_app.performance'
@@ -21,13 +25,28 @@ import { Route as AppMeetingsRouteImport } from './routes/_app.meetings'
 import { Route as AppIctRouteImport } from './routes/_app.ict'
 import { Route as AppFlagshipsRouteImport } from './routes/_app.flagships'
 import { Route as AppEmployeesRouteImport } from './routes/_app.employees'
+import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
 import { Route as AppCredentialsRouteImport } from './routes/_app.credentials'
 import { Route as AppClaimsRouteImport } from './routes/_app.claims'
 import { Route as AppCallsRouteImport } from './routes/_app.calls'
 import { Route as AppBudgetRouteImport } from './routes/_app.budget'
 import { Route as AppAuditRouteImport } from './routes/_app.audit'
 import { Route as AppActionsRouteImport } from './routes/_app.actions'
+import { Route as AppAdminSlaRouteImport } from './routes/_app.admin.sla'
+import { Route as AppAdminFeedbackRouteImport } from './routes/_app.admin.feedback'
+import { Route as AppAdminFaqRouteImport } from './routes/_app.admin.faq'
+import { Route as ApiPublicHooksSlaTickRouteImport } from './routes/api/public/hooks/sla-tick'
 
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -37,14 +56,24 @@ const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppIndexRoute = AppIndexRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TicketTokenRoute = TicketTokenRouteImport.update({
+  id: '/ticket/$token',
+  path: '/ticket/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppTrainingRoute = AppTrainingRouteImport.update({
   id: '/training',
   path: '/training',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTicketsRoute = AppTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRegistersRoute = AppRegistersRouteImport.update({
@@ -87,6 +116,11 @@ const AppEmployeesRoute = AppEmployeesRouteImport.update({
   path: '/employees',
   getParentRoute: () => AppRoute,
 } as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCredentialsRoute = AppCredentialsRouteImport.update({
   id: '/credentials',
   path: '/credentials',
@@ -117,16 +151,39 @@ const AppActionsRoute = AppActionsRouteImport.update({
   path: '/actions',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminSlaRoute = AppAdminSlaRouteImport.update({
+  id: '/admin/sla',
+  path: '/admin/sla',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminFeedbackRoute = AppAdminFeedbackRouteImport.update({
+  id: '/admin/feedback',
+  path: '/admin/feedback',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminFaqRoute = AppAdminFaqRouteImport.update({
+  id: '/admin/faq',
+  path: '/admin/faq',
+  getParentRoute: () => AppRoute,
+} as any)
+const ApiPublicHooksSlaTickRoute = ApiPublicHooksSlaTickRouteImport.update({
+  id: '/api/public/hooks/sla-tick',
+  path: '/api/public/hooks/sla-tick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
+  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/chat': typeof ChatRoute
+  '/faq': typeof FaqRoute
   '/actions': typeof AppActionsRoute
   '/audit': typeof AppAuditRoute
   '/budget': typeof AppBudgetRoute
   '/calls': typeof AppCallsRoute
   '/claims': typeof AppClaimsRoute
   '/credentials': typeof AppCredentialsRoute
+  '/dashboard': typeof AppDashboardRoute
   '/employees': typeof AppEmployeesRoute
   '/flagships': typeof AppFlagshipsRoute
   '/ict': typeof AppIctRoute
@@ -135,16 +192,26 @@ export interface FileRoutesByFullPath {
   '/performance': typeof AppPerformanceRoute
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
+  '/tickets': typeof AppTicketsRoute
   '/training': typeof AppTrainingRoute
+  '/ticket/$token': typeof TicketTokenRoute
+  '/admin/faq': typeof AppAdminFaqRoute
+  '/admin/feedback': typeof AppAdminFeedbackRoute
+  '/admin/sla': typeof AppAdminSlaRoute
+  '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/chat': typeof ChatRoute
+  '/faq': typeof FaqRoute
   '/actions': typeof AppActionsRoute
   '/audit': typeof AppAuditRoute
   '/budget': typeof AppBudgetRoute
   '/calls': typeof AppCallsRoute
   '/claims': typeof AppClaimsRoute
   '/credentials': typeof AppCredentialsRoute
+  '/dashboard': typeof AppDashboardRoute
   '/employees': typeof AppEmployeesRoute
   '/flagships': typeof AppFlagshipsRoute
   '/ict': typeof AppIctRoute
@@ -153,19 +220,28 @@ export interface FileRoutesByTo {
   '/performance': typeof AppPerformanceRoute
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
+  '/tickets': typeof AppTicketsRoute
   '/training': typeof AppTrainingRoute
-  '/': typeof AppIndexRoute
+  '/ticket/$token': typeof TicketTokenRoute
+  '/admin/faq': typeof AppAdminFaqRoute
+  '/admin/feedback': typeof AppAdminFeedbackRoute
+  '/admin/sla': typeof AppAdminSlaRoute
+  '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
+  '/chat': typeof ChatRoute
+  '/faq': typeof FaqRoute
   '/_app/actions': typeof AppActionsRoute
   '/_app/audit': typeof AppAuditRoute
   '/_app/budget': typeof AppBudgetRoute
   '/_app/calls': typeof AppCallsRoute
   '/_app/claims': typeof AppClaimsRoute
   '/_app/credentials': typeof AppCredentialsRoute
+  '/_app/dashboard': typeof AppDashboardRoute
   '/_app/employees': typeof AppEmployeesRoute
   '/_app/flagships': typeof AppFlagshipsRoute
   '/_app/ict': typeof AppIctRoute
@@ -174,20 +250,28 @@ export interface FileRoutesById {
   '/_app/performance': typeof AppPerformanceRoute
   '/_app/queries': typeof AppQueriesRoute
   '/_app/registers': typeof AppRegistersRoute
+  '/_app/tickets': typeof AppTicketsRoute
   '/_app/training': typeof AppTrainingRoute
-  '/_app/': typeof AppIndexRoute
+  '/ticket/$token': typeof TicketTokenRoute
+  '/_app/admin/faq': typeof AppAdminFaqRoute
+  '/_app/admin/feedback': typeof AppAdminFeedbackRoute
+  '/_app/admin/sla': typeof AppAdminSlaRoute
+  '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/chat'
+    | '/faq'
     | '/actions'
     | '/audit'
     | '/budget'
     | '/calls'
     | '/claims'
     | '/credentials'
+    | '/dashboard'
     | '/employees'
     | '/flagships'
     | '/ict'
@@ -196,16 +280,26 @@ export interface FileRouteTypes {
     | '/performance'
     | '/queries'
     | '/registers'
+    | '/tickets'
     | '/training'
+    | '/ticket/$token'
+    | '/admin/faq'
+    | '/admin/feedback'
+    | '/admin/sla'
+    | '/api/public/hooks/sla-tick'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/auth'
+    | '/chat'
+    | '/faq'
     | '/actions'
     | '/audit'
     | '/budget'
     | '/calls'
     | '/claims'
     | '/credentials'
+    | '/dashboard'
     | '/employees'
     | '/flagships'
     | '/ict'
@@ -214,18 +308,27 @@ export interface FileRouteTypes {
     | '/performance'
     | '/queries'
     | '/registers'
+    | '/tickets'
     | '/training'
-    | '/'
+    | '/ticket/$token'
+    | '/admin/faq'
+    | '/admin/feedback'
+    | '/admin/sla'
+    | '/api/public/hooks/sla-tick'
   id:
     | '__root__'
+    | '/'
     | '/_app'
     | '/auth'
+    | '/chat'
+    | '/faq'
     | '/_app/actions'
     | '/_app/audit'
     | '/_app/budget'
     | '/_app/calls'
     | '/_app/claims'
     | '/_app/credentials'
+    | '/_app/dashboard'
     | '/_app/employees'
     | '/_app/flagships'
     | '/_app/ict'
@@ -234,17 +337,41 @@ export interface FileRouteTypes {
     | '/_app/performance'
     | '/_app/queries'
     | '/_app/registers'
+    | '/_app/tickets'
     | '/_app/training'
-    | '/_app/'
+    | '/ticket/$token'
+    | '/_app/admin/faq'
+    | '/_app/admin/feedback'
+    | '/_app/admin/sla'
+    | '/api/public/hooks/sla-tick'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ChatRoute: typeof ChatRoute
+  FaqRoute: typeof FaqRoute
+  TicketTokenRoute: typeof TicketTokenRoute
+  ApiPublicHooksSlaTickRoute: typeof ApiPublicHooksSlaTickRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -259,18 +386,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/': {
-      id: '/_app/'
+    '/': {
+      id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ticket/$token': {
+      id: '/ticket/$token'
+      path: '/ticket/$token'
+      fullPath: '/ticket/$token'
+      preLoaderRoute: typeof TicketTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/training': {
       id: '/_app/training'
       path: '/training'
       fullPath: '/training'
       preLoaderRoute: typeof AppTrainingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/tickets': {
+      id: '/_app/tickets'
+      path: '/tickets'
+      fullPath: '/tickets'
+      preLoaderRoute: typeof AppTicketsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/registers': {
@@ -329,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppEmployeesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/credentials': {
       id: '/_app/credentials'
       path: '/credentials'
@@ -371,6 +519,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppActionsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/admin/sla': {
+      id: '/_app/admin/sla'
+      path: '/admin/sla'
+      fullPath: '/admin/sla'
+      preLoaderRoute: typeof AppAdminSlaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/feedback': {
+      id: '/_app/admin/feedback'
+      path: '/admin/feedback'
+      fullPath: '/admin/feedback'
+      preLoaderRoute: typeof AppAdminFeedbackRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/faq': {
+      id: '/_app/admin/faq'
+      path: '/admin/faq'
+      fullPath: '/admin/faq'
+      preLoaderRoute: typeof AppAdminFaqRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/public/hooks/sla-tick': {
+      id: '/api/public/hooks/sla-tick'
+      path: '/api/public/hooks/sla-tick'
+      fullPath: '/api/public/hooks/sla-tick'
+      preLoaderRoute: typeof ApiPublicHooksSlaTickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -381,6 +557,7 @@ interface AppRouteChildren {
   AppCallsRoute: typeof AppCallsRoute
   AppClaimsRoute: typeof AppClaimsRoute
   AppCredentialsRoute: typeof AppCredentialsRoute
+  AppDashboardRoute: typeof AppDashboardRoute
   AppEmployeesRoute: typeof AppEmployeesRoute
   AppFlagshipsRoute: typeof AppFlagshipsRoute
   AppIctRoute: typeof AppIctRoute
@@ -389,8 +566,11 @@ interface AppRouteChildren {
   AppPerformanceRoute: typeof AppPerformanceRoute
   AppQueriesRoute: typeof AppQueriesRoute
   AppRegistersRoute: typeof AppRegistersRoute
+  AppTicketsRoute: typeof AppTicketsRoute
   AppTrainingRoute: typeof AppTrainingRoute
-  AppIndexRoute: typeof AppIndexRoute
+  AppAdminFaqRoute: typeof AppAdminFaqRoute
+  AppAdminFeedbackRoute: typeof AppAdminFeedbackRoute
+  AppAdminSlaRoute: typeof AppAdminSlaRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -400,6 +580,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCallsRoute: AppCallsRoute,
   AppClaimsRoute: AppClaimsRoute,
   AppCredentialsRoute: AppCredentialsRoute,
+  AppDashboardRoute: AppDashboardRoute,
   AppEmployeesRoute: AppEmployeesRoute,
   AppFlagshipsRoute: AppFlagshipsRoute,
   AppIctRoute: AppIctRoute,
@@ -408,15 +589,23 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerformanceRoute: AppPerformanceRoute,
   AppQueriesRoute: AppQueriesRoute,
   AppRegistersRoute: AppRegistersRoute,
+  AppTicketsRoute: AppTicketsRoute,
   AppTrainingRoute: AppTrainingRoute,
-  AppIndexRoute: AppIndexRoute,
+  AppAdminFaqRoute: AppAdminFaqRoute,
+  AppAdminFeedbackRoute: AppAdminFeedbackRoute,
+  AppAdminSlaRoute: AppAdminSlaRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRoute,
+  ChatRoute: ChatRoute,
+  FaqRoute: FaqRoute,
+  TicketTokenRoute: TicketTokenRoute,
+  ApiPublicHooksSlaTickRoute: ApiPublicHooksSlaTickRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

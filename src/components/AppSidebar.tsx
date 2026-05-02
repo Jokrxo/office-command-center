@@ -3,16 +3,26 @@ import {
   LayoutDashboard, MessageSquare, ListChecks, PhoneCall, BarChart3,
   ShieldCheck, Target, Calendar, GraduationCap, Receipt, KeyRound,
   Cpu, UserCog, Wallet, Flag, FileSpreadsheet, LogOut, Building2,
+  Ticket, BookOpen, Star, Clock,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 
 const groups: Array<{ label: string; items: Array<{ to: string; icon: typeof LayoutDashboard; label: string }> }> = [
   {
+    label: "Support",
+    items: [
+      { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+      { to: "/tickets", icon: Ticket, label: "Tickets" },
+      { to: "/admin/faq", icon: BookOpen, label: "Knowledge Base" },
+      { to: "/admin/feedback", icon: Star, label: "Feedback" },
+      { to: "/admin/sla", icon: Clock, label: "SLA Settings" },
+    ],
+  },
+  {
     label: "Workspace",
     items: [
-      { to: "/", icon: LayoutDashboard, label: "Dashboard" },
-      { to: "/queries", icon: MessageSquare, label: "Queries" },
+      { to: "/queries", icon: MessageSquare, label: "Queries (legacy)" },
       { to: "/actions", icon: ListChecks, label: "Actions" },
       { to: "/calls", icon: PhoneCall, label: "Call Log" },
     ],
