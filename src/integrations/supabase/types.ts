@@ -233,6 +233,30 @@ export type Database = {
         }
         Relationships: []
       }
+      chatbot_conversations: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          role: string
+          session_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+          session_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+          session_id?: string
+        }
+        Relationships: []
+      }
       claims: {
         Row: {
           amount: number | null
@@ -361,6 +385,94 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      faq: {
+        Row: {
+          ai_generated: boolean
+          answer: string
+          category: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          published: boolean
+          question: string
+          source_ticket_id: string | null
+          updated_at: string
+          view_count: number
+        }
+        Insert: {
+          ai_generated?: boolean
+          answer: string
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          published?: boolean
+          question: string
+          source_ticket_id?: string | null
+          updated_at?: string
+          view_count?: number
+        }
+        Update: {
+          ai_generated?: boolean
+          answer?: string
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          published?: boolean
+          question?: string
+          source_ticket_id?: string | null
+          updated_at?: string
+          view_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "faq_source_ticket_id_fkey"
+            columns: ["source_ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feedback: {
+        Row: {
+          created_at: string
+          customer_email: string
+          id: string
+          rating: number
+          resolution_quality: string | null
+          suggestions: string | null
+          ticket_id: string
+        }
+        Insert: {
+          created_at?: string
+          customer_email: string
+          id?: string
+          rating: number
+          resolution_quality?: string | null
+          suggestions?: string | null
+          ticket_id: string
+        }
+        Update: {
+          created_at?: string
+          customer_email?: string
+          id?: string
+          rating?: number
+          resolution_quality?: string | null
+          suggestions?: string | null
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       flagships: {
         Row: {
@@ -715,6 +827,152 @@ export type Database = {
         }
         Relationships: []
       }
+      ticket_comments: {
+        Row: {
+          author_email: string | null
+          author_id: string | null
+          author_name: string | null
+          body: string
+          created_at: string
+          id: string
+          is_ai_suggested: boolean
+          is_customer: boolean
+          is_internal: boolean
+          ticket_id: string
+        }
+        Insert: {
+          author_email?: string | null
+          author_id?: string | null
+          author_name?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          is_ai_suggested?: boolean
+          is_customer?: boolean
+          is_internal?: boolean
+          ticket_id: string
+        }
+        Update: {
+          author_email?: string | null
+          author_id?: string | null
+          author_name?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          is_ai_suggested?: boolean
+          is_customer?: boolean
+          is_internal?: boolean
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_comments_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ticket_status_config: {
+        Row: {
+          description: string | null
+          next_status: Database["public"]["Enums"]["ticket_status"] | null
+          status: Database["public"]["Enums"]["ticket_status"]
+          timeframe_hours: number
+          updated_at: string
+        }
+        Insert: {
+          description?: string | null
+          next_status?: Database["public"]["Enums"]["ticket_status"] | null
+          status: Database["public"]["Enums"]["ticket_status"]
+          timeframe_hours: number
+          updated_at?: string
+        }
+        Update: {
+          description?: string | null
+          next_status?: Database["public"]["Enums"]["ticket_status"] | null
+          status?: Database["public"]["Enums"]["ticket_status"]
+          timeframe_hours?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tickets: {
+        Row: {
+          access_token: string
+          assigned_to: string | null
+          assigned_to_email: string | null
+          category: Database["public"]["Enums"]["ticket_category"]
+          created_at: string
+          customer_email: string
+          customer_name: string
+          customer_phone: string | null
+          description: string
+          escalated: boolean
+          escalated_at: string | null
+          id: string
+          priority: Database["public"]["Enums"]["priority_level"]
+          resolution_summary: string | null
+          resolved_at: string | null
+          sla_due_at: string | null
+          source: string
+          status: Database["public"]["Enums"]["ticket_status"]
+          status_changed_at: string
+          subject: string
+          ticket_number: number
+          updated_at: string
+        }
+        Insert: {
+          access_token?: string
+          assigned_to?: string | null
+          assigned_to_email?: string | null
+          category?: Database["public"]["Enums"]["ticket_category"]
+          created_at?: string
+          customer_email: string
+          customer_name: string
+          customer_phone?: string | null
+          description: string
+          escalated?: boolean
+          escalated_at?: string | null
+          id?: string
+          priority?: Database["public"]["Enums"]["priority_level"]
+          resolution_summary?: string | null
+          resolved_at?: string | null
+          sla_due_at?: string | null
+          source?: string
+          status?: Database["public"]["Enums"]["ticket_status"]
+          status_changed_at?: string
+          subject: string
+          ticket_number?: number
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          assigned_to?: string | null
+          assigned_to_email?: string | null
+          category?: Database["public"]["Enums"]["ticket_category"]
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          customer_phone?: string | null
+          description?: string
+          escalated?: boolean
+          escalated_at?: string | null
+          id?: string
+          priority?: Database["public"]["Enums"]["priority_level"]
+          resolution_summary?: string | null
+          resolved_at?: string | null
+          sla_due_at?: string | null
+          source?: string
+          status?: Database["public"]["Enums"]["ticket_status"]
+          status_changed_at?: string
+          subject?: string
+          ticket_number?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       training: {
         Row: {
           certificate_url: string | null
@@ -786,6 +1044,33 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_ticket_by_token: {
+        Args: { _token: string }
+        Returns: {
+          category: Database["public"]["Enums"]["ticket_category"]
+          created_at: string
+          customer_email: string
+          customer_name: string
+          description: string
+          id: string
+          priority: Database["public"]["Enums"]["priority_level"]
+          resolution_summary: string
+          resolved_at: string
+          status: Database["public"]["Enums"]["ticket_status"]
+          subject: string
+          ticket_number: number
+        }[]
+      }
+      get_ticket_comments_by_token: {
+        Args: { _token: string }
+        Returns: {
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          is_customer: boolean
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -811,6 +1096,13 @@ export type Database = {
         | "waiting_on_client"
         | "resolved"
         | "closed"
+      ticket_category:
+        | "product"
+        | "service"
+        | "general"
+        | "billing"
+        | "technical"
+      ticket_status: "new" | "in_progress" | "pending" | "resolved" | "closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -956,6 +1248,14 @@ export const Constants = {
         "resolved",
         "closed",
       ],
+      ticket_category: [
+        "product",
+        "service",
+        "general",
+        "billing",
+        "technical",
+      ],
+      ticket_status: ["new", "in_progress", "pending", "resolved", "closed"],
     },
   },
 } as const
