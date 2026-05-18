@@ -35,6 +35,7 @@ import { Route as AppActionsRouteImport } from './routes/_app.actions'
 import { Route as AppAdminSlaRouteImport } from './routes/_app.admin.sla'
 import { Route as AppAdminFeedbackRouteImport } from './routes/_app.admin.feedback'
 import { Route as AppAdminFaqRouteImport } from './routes/_app.admin.faq'
+import { Route as ApiPublicHooksTwilioVoiceRouteImport } from './routes/api/public/hooks/twilio-voice'
 import { Route as ApiPublicHooksSlaTickRouteImport } from './routes/api/public/hooks/sla-tick'
 
 const FaqRoute = FaqRouteImport.update({
@@ -166,6 +167,12 @@ const AppAdminFaqRoute = AppAdminFaqRouteImport.update({
   path: '/admin/faq',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiPublicHooksTwilioVoiceRoute =
+  ApiPublicHooksTwilioVoiceRouteImport.update({
+    id: '/api/public/hooks/twilio-voice',
+    path: '/api/public/hooks/twilio-voice',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksSlaTickRoute = ApiPublicHooksSlaTickRouteImport.update({
   id: '/api/public/hooks/sla-tick',
   path: '/api/public/hooks/sla-tick',
@@ -199,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/admin/feedback': typeof AppAdminFeedbackRoute
   '/admin/sla': typeof AppAdminSlaRoute
   '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
+  '/api/public/hooks/twilio-voice': typeof ApiPublicHooksTwilioVoiceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -227,6 +235,7 @@ export interface FileRoutesByTo {
   '/admin/feedback': typeof AppAdminFeedbackRoute
   '/admin/sla': typeof AppAdminSlaRoute
   '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
+  '/api/public/hooks/twilio-voice': typeof ApiPublicHooksTwilioVoiceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -257,6 +266,7 @@ export interface FileRoutesById {
   '/_app/admin/feedback': typeof AppAdminFeedbackRoute
   '/_app/admin/sla': typeof AppAdminSlaRoute
   '/api/public/hooks/sla-tick': typeof ApiPublicHooksSlaTickRoute
+  '/api/public/hooks/twilio-voice': typeof ApiPublicHooksTwilioVoiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -287,6 +297,7 @@ export interface FileRouteTypes {
     | '/admin/feedback'
     | '/admin/sla'
     | '/api/public/hooks/sla-tick'
+    | '/api/public/hooks/twilio-voice'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
     | '/admin/feedback'
     | '/admin/sla'
     | '/api/public/hooks/sla-tick'
+    | '/api/public/hooks/twilio-voice'
   id:
     | '__root__'
     | '/'
@@ -344,6 +356,7 @@ export interface FileRouteTypes {
     | '/_app/admin/feedback'
     | '/_app/admin/sla'
     | '/api/public/hooks/sla-tick'
+    | '/api/public/hooks/twilio-voice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -354,6 +367,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   TicketTokenRoute: typeof TicketTokenRoute
   ApiPublicHooksSlaTickRoute: typeof ApiPublicHooksSlaTickRoute
+  ApiPublicHooksTwilioVoiceRoute: typeof ApiPublicHooksTwilioVoiceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -540,6 +554,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminFaqRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/public/hooks/twilio-voice': {
+      id: '/api/public/hooks/twilio-voice'
+      path: '/api/public/hooks/twilio-voice'
+      fullPath: '/api/public/hooks/twilio-voice'
+      preLoaderRoute: typeof ApiPublicHooksTwilioVoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/sla-tick': {
       id: '/api/public/hooks/sla-tick'
       path: '/api/public/hooks/sla-tick'
@@ -606,16 +627,8 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   TicketTokenRoute: TicketTokenRoute,
   ApiPublicHooksSlaTickRoute: ApiPublicHooksSlaTickRoute,
+  ApiPublicHooksTwilioVoiceRoute: ApiPublicHooksTwilioVoiceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
