@@ -193,42 +193,66 @@ export type Database = {
       }
       call_logs: {
         Row: {
+          answered_by: string | null
           call_datetime: string
+          call_sid: string | null
+          call_status: string
           caller_name: string
           caller_number: string | null
           created_at: string
+          direction: string
+          duration_seconds: number | null
+          ended_at: string | null
           id: string
           logged_by: string | null
           looking_for: string | null
           message: string | null
+          recording_url: string | null
           remarks: string | null
           response_status: string
+          to_number: string | null
           updated_at: string
         }
         Insert: {
+          answered_by?: string | null
           call_datetime?: string
+          call_sid?: string | null
+          call_status?: string
           caller_name: string
           caller_number?: string | null
           created_at?: string
+          direction?: string
+          duration_seconds?: number | null
+          ended_at?: string | null
           id?: string
           logged_by?: string | null
           looking_for?: string | null
           message?: string | null
+          recording_url?: string | null
           remarks?: string | null
           response_status?: string
+          to_number?: string | null
           updated_at?: string
         }
         Update: {
+          answered_by?: string | null
           call_datetime?: string
+          call_sid?: string | null
+          call_status?: string
           caller_name?: string
           caller_number?: string | null
           created_at?: string
+          direction?: string
+          duration_seconds?: number | null
+          ended_at?: string | null
           id?: string
           logged_by?: string | null
           looking_for?: string | null
           message?: string | null
+          recording_url?: string | null
           remarks?: string | null
           response_status?: string
+          to_number?: string | null
           updated_at?: string
         }
         Relationships: []
