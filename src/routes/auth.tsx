@@ -17,10 +17,20 @@ function AuthPage() {
   const [fullName, setFullName] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const goToWorkspace = () => nav({ to: "/dashboard", replace: true });
+
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) nav({ to: "/" });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session) goToWorkspace();
     });
+
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) goToWorkspace();
+    });
+
+    return () => subscription.unsubscribe();
   }, [nav]);
 
   const submit = async (e: React.FormEvent) => {
@@ -39,7 +49,7 @@ function AuthPage() {
         if (error) throw error;
         await logAudit({ module: "auth", action: "login" });
       }
-      nav({ to: "/" });
+      goToWorkspace();
     } catch (e) {
       toast.error((e as Error).message);
     } finally {
