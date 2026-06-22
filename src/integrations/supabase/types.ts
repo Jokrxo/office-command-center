@@ -997,6 +997,60 @@ export type Database = {
         }
         Relationships: []
       }
+      timesheets: {
+        Row: {
+          activity: string
+          area_project: string | null
+          client_product: string | null
+          clock_in: string | null
+          clock_out: string | null
+          comments: string | null
+          created_at: string
+          created_by: string | null
+          entry_date: string
+          id: string
+          objective: string | null
+          staff_member: string
+          status: string
+          total_hours: number | null
+          updated_at: string
+        }
+        Insert: {
+          activity: string
+          area_project?: string | null
+          client_product?: string | null
+          clock_in?: string | null
+          clock_out?: string | null
+          comments?: string | null
+          created_at?: string
+          created_by?: string | null
+          entry_date?: string
+          id?: string
+          objective?: string | null
+          staff_member: string
+          status?: string
+          total_hours?: number | null
+          updated_at?: string
+        }
+        Update: {
+          activity?: string
+          area_project?: string | null
+          client_product?: string | null
+          clock_in?: string | null
+          clock_out?: string | null
+          comments?: string | null
+          created_at?: string
+          created_by?: string | null
+          entry_date?: string
+          id?: string
+          objective?: string | null
+          staff_member?: string
+          status?: string
+          total_hours?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       training: {
         Row: {
           certificate_url: string | null
@@ -1038,6 +1092,60 @@ export type Database = {
           provider?: string | null
           status?: Database["public"]["Enums"]["generic_status"]
           training_date?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      travel_claims: {
+        Row: {
+          amount: number | null
+          authorised: boolean
+          claim_date: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          destination: string
+          distance_km: number | null
+          id: string
+          notes: string | null
+          origin: string
+          paid: boolean
+          rate_per_km: number
+          staff_member: string
+          updated_at: string
+        }
+        Insert: {
+          amount?: number | null
+          authorised?: boolean
+          claim_date?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          destination: string
+          distance_km?: number | null
+          id?: string
+          notes?: string | null
+          origin: string
+          paid?: boolean
+          rate_per_km?: number
+          staff_member: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number | null
+          authorised?: boolean
+          claim_date?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          destination?: string
+          distance_km?: number | null
+          id?: string
+          notes?: string | null
+          origin?: string
+          paid?: boolean
+          rate_per_km?: number
+          staff_member?: string
           updated_at?: string
         }
         Relationships: []
