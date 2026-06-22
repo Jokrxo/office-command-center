@@ -15,7 +15,9 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TicketTokenRouteImport } from './routes/ticket.$token'
+import { Route as AppTravelRouteImport } from './routes/_app.travel'
 import { Route as AppTrainingRouteImport } from './routes/_app.training'
+import { Route as AppTimesheetsRouteImport } from './routes/_app.timesheets'
 import { Route as AppTicketsRouteImport } from './routes/_app.tickets'
 import { Route as AppRegistersRouteImport } from './routes/_app.registers'
 import { Route as AppQueriesRouteImport } from './routes/_app.queries'
@@ -67,9 +69,19 @@ const TicketTokenRoute = TicketTokenRouteImport.update({
   path: '/ticket/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppTravelRoute = AppTravelRouteImport.update({
+  id: '/travel',
+  path: '/travel',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTrainingRoute = AppTrainingRouteImport.update({
   id: '/training',
   path: '/training',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTimesheetsRoute = AppTimesheetsRouteImport.update({
+  id: '/timesheets',
+  path: '/timesheets',
   getParentRoute: () => AppRoute,
 } as any)
 const AppTicketsRoute = AppTicketsRouteImport.update({
@@ -200,7 +212,9 @@ export interface FileRoutesByFullPath {
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
   '/tickets': typeof AppTicketsRoute
+  '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
+  '/travel': typeof AppTravelRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/admin/faq': typeof AppAdminFaqRoute
   '/admin/feedback': typeof AppAdminFeedbackRoute
@@ -229,7 +243,9 @@ export interface FileRoutesByTo {
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
   '/tickets': typeof AppTicketsRoute
+  '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
+  '/travel': typeof AppTravelRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/admin/faq': typeof AppAdminFaqRoute
   '/admin/feedback': typeof AppAdminFeedbackRoute
@@ -260,7 +276,9 @@ export interface FileRoutesById {
   '/_app/queries': typeof AppQueriesRoute
   '/_app/registers': typeof AppRegistersRoute
   '/_app/tickets': typeof AppTicketsRoute
+  '/_app/timesheets': typeof AppTimesheetsRoute
   '/_app/training': typeof AppTrainingRoute
+  '/_app/travel': typeof AppTravelRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/_app/admin/faq': typeof AppAdminFaqRoute
   '/_app/admin/feedback': typeof AppAdminFeedbackRoute
@@ -291,7 +309,9 @@ export interface FileRouteTypes {
     | '/queries'
     | '/registers'
     | '/tickets'
+    | '/timesheets'
     | '/training'
+    | '/travel'
     | '/ticket/$token'
     | '/admin/faq'
     | '/admin/feedback'
@@ -320,7 +340,9 @@ export interface FileRouteTypes {
     | '/queries'
     | '/registers'
     | '/tickets'
+    | '/timesheets'
     | '/training'
+    | '/travel'
     | '/ticket/$token'
     | '/admin/faq'
     | '/admin/feedback'
@@ -350,7 +372,9 @@ export interface FileRouteTypes {
     | '/_app/queries'
     | '/_app/registers'
     | '/_app/tickets'
+    | '/_app/timesheets'
     | '/_app/training'
+    | '/_app/travel'
     | '/ticket/$token'
     | '/_app/admin/faq'
     | '/_app/admin/feedback'
@@ -414,11 +438,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TicketTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/travel': {
+      id: '/_app/travel'
+      path: '/travel'
+      fullPath: '/travel'
+      preLoaderRoute: typeof AppTravelRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/training': {
       id: '/_app/training'
       path: '/training'
       fullPath: '/training'
       preLoaderRoute: typeof AppTrainingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/timesheets': {
+      id: '/_app/timesheets'
+      path: '/timesheets'
+      fullPath: '/timesheets'
+      preLoaderRoute: typeof AppTimesheetsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/tickets': {
@@ -588,7 +626,9 @@ interface AppRouteChildren {
   AppQueriesRoute: typeof AppQueriesRoute
   AppRegistersRoute: typeof AppRegistersRoute
   AppTicketsRoute: typeof AppTicketsRoute
+  AppTimesheetsRoute: typeof AppTimesheetsRoute
   AppTrainingRoute: typeof AppTrainingRoute
+  AppTravelRoute: typeof AppTravelRoute
   AppAdminFaqRoute: typeof AppAdminFaqRoute
   AppAdminFeedbackRoute: typeof AppAdminFeedbackRoute
   AppAdminSlaRoute: typeof AppAdminSlaRoute
@@ -611,7 +651,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppQueriesRoute: AppQueriesRoute,
   AppRegistersRoute: AppRegistersRoute,
   AppTicketsRoute: AppTicketsRoute,
+  AppTimesheetsRoute: AppTimesheetsRoute,
   AppTrainingRoute: AppTrainingRoute,
+  AppTravelRoute: AppTravelRoute,
   AppAdminFaqRoute: AppAdminFaqRoute,
   AppAdminFeedbackRoute: AppAdminFeedbackRoute,
   AppAdminSlaRoute: AppAdminSlaRoute,

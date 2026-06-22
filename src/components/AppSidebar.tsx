@@ -3,7 +3,7 @@ import {
   LayoutDashboard, MessageSquare, ListChecks, PhoneCall, BarChart3,
   ShieldCheck, Target, Calendar, GraduationCap, Receipt, KeyRound,
   Cpu, UserCog, Wallet, Flag, FileSpreadsheet, LogOut, Building2,
-  Ticket, BookOpen, Star, Clock,
+  Ticket, BookOpen, Star, Clock, Car, Timer,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,8 @@ const groups: Array<{ label: string; items: Array<{ to: string; icon: typeof Lay
       { to: "/meetings", icon: Calendar, label: "Meetings" },
       { to: "/training", icon: GraduationCap, label: "Training" },
       { to: "/claims", icon: Receipt, label: "Claims" },
+      { to: "/travel", icon: Car, label: "Travel Claims" },
+      { to: "/timesheets", icon: Timer, label: "Timesheets" },
     ],
   },
   {
