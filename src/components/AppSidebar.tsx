@@ -3,7 +3,7 @@ import {
   LayoutDashboard, MessageSquare, ListChecks, PhoneCall, BarChart3,
   ShieldCheck, Target, Calendar, GraduationCap, Receipt, KeyRound,
   Cpu, UserCog, Wallet, Flag, FileSpreadsheet, LogOut, Building2,
-  Ticket, BookOpen, Star, Clock, Car, Timer,
+  Ticket, BookOpen, Star, Clock, Car, Timer, UserCircle2,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -59,6 +59,12 @@ const groups: Array<{ label: string; items: Array<{ to: string; icon: typeof Lay
     label: "Governance",
     items: [
       { to: "/audit", icon: ShieldCheck, label: "Audit Trail" },
+    ],
+  },
+  {
+    label: "Account",
+    items: [
+      { to: "/profile", icon: UserCircle2, label: "My Profile" },
     ],
   },
 ];
