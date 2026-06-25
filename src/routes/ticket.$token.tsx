@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Building2, ArrowLeft, Send, Star } from "lucide-react";
+import { Building2, ArrowLeft, Send, Star, Mail, MessageCircle } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
@@ -21,6 +21,7 @@ interface PublicTicket {
   created_at: string; resolved_at: string | null;
 }
 interface PublicComment { id: string; body: string; author_name: string | null; is_customer: boolean; created_at: string }
+interface AgentContact { full_name: string | null; email: string; whatsapp_number: string | null }
 
 const STATUS_LABELS: Record<string, string> = {
   new: "New", in_progress: "In Progress", pending: "Pending", resolved: "Resolved", closed: "Closed",
@@ -37,6 +38,7 @@ function TicketViewPage() {
   const { token } = Route.useParams();
   const [ticket, setTicket] = useState<PublicTicket | null>(null);
   const [comments, setComments] = useState<PublicComment[]>([]);
+  const [agent, setAgent] = useState<AgentContact | null>(null);
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(true);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -46,8 +48,10 @@ function TicketViewPage() {
     setLoading(true);
     const { data: t } = await supabase.rpc("get_ticket_by_token", { _token: token });
     const { data: c } = await supabase.rpc("get_ticket_comments_by_token", { _token: token });
+    const { data: a } = await supabase.rpc("get_ticket_agent_contact", { _token: token });
     setTicket((t as PublicTicket[] | null)?.[0] ?? null);
     setComments((c as PublicComment[] | null) ?? []);
+    setAgent((a as AgentContact[] | null)?.[0] ?? null);
     setLoading(false);
   }
 
@@ -113,6 +117,46 @@ function TicketViewPage() {
             </div>
           )}
         </Card>
+
+        {agent && (
+          <Card className="p-5 border-primary/20 bg-primary/[0.03]">
+            <div className="flex items-start gap-3">
+              <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary-glow to-primary flex items-center justify-center text-white text-sm font-semibold shrink-0">
+                {(agent.full_name ?? agent.email).slice(0, 1).toUpperCase()}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold mb-0.5">
+                  Your account manager
+                </div>
+                <div className="font-semibold text-sm">{agent.full_name ?? agent.email}</div>
+                <div className="text-xs text-muted-foreground truncate">{agent.email}</div>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  <a
+                    href={`mailto:${agent.email}?subject=${encodeURIComponent(`Re: T-${String(ticket.ticket_number).padStart(4, "0")} – ${ticket.subject}`)}`}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition"
+                  >
+                    <Mail className="h-3.5 w-3.5" /> Email
+                  </a>
+                  {agent.whatsapp_number ? (
+                    <a
+                      href={`https://wa.me/${agent.whatsapp_number.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${agent.full_name ?? ""}, I'm following up on ticket T-${String(ticket.ticket_number).padStart(4, "0")}: ${ticket.subject}`)}`}
+                      target="_blank" rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-success text-white text-xs font-medium hover:opacity-90 transition"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-muted text-muted-foreground text-xs">
+                      <MessageCircle className="h-3.5 w-3.5" /> WhatsApp not yet registered
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </Card>
+        )}
+
+
 
         <Card className="p-6">
           <h2 className="text-sm font-semibold mb-4">Conversation</h2>
