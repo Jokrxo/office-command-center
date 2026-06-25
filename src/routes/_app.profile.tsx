@@ -68,7 +68,7 @@ function ProfilePage() {
   };
 
   return (
-    <AppLayout>
+    <AppLayout title="My Profile">
       <div className="max-w-2xl mx-auto space-y-5">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">My Profile</h1>
