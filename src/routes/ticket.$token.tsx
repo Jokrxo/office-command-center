@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Building2, ArrowLeft, Send, Star } from "lucide-react";
+import { Building2, ArrowLeft, Send, Star, Mail, MessageCircle } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
@@ -21,6 +21,7 @@ interface PublicTicket {
   created_at: string; resolved_at: string | null;
 }
 interface PublicComment { id: string; body: string; author_name: string | null; is_customer: boolean; created_at: string }
+interface AgentContact { full_name: string | null; email: string; whatsapp_number: string | null }
 
 const STATUS_LABELS: Record<string, string> = {
   new: "New", in_progress: "In Progress", pending: "Pending", resolved: "Resolved", closed: "Closed",
@@ -37,6 +38,7 @@ function TicketViewPage() {
   const { token } = Route.useParams();
   const [ticket, setTicket] = useState<PublicTicket | null>(null);
   const [comments, setComments] = useState<PublicComment[]>([]);
+  const [agent, setAgent] = useState<AgentContact | null>(null);
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(true);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -46,8 +48,10 @@ function TicketViewPage() {
     setLoading(true);
     const { data: t } = await supabase.rpc("get_ticket_by_token", { _token: token });
     const { data: c } = await supabase.rpc("get_ticket_comments_by_token", { _token: token });
+    const { data: a } = await supabase.rpc("get_ticket_agent_contact", { _token: token });
     setTicket((t as PublicTicket[] | null)?.[0] ?? null);
     setComments((c as PublicComment[] | null) ?? []);
+    setAgent((a as AgentContact[] | null)?.[0] ?? null);
     setLoading(false);
   }
 
