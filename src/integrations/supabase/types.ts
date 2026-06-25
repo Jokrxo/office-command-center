@@ -714,18 +714,21 @@ export type Database = {
           email: string
           full_name: string | null
           id: string
+          whatsapp_number: string | null
         }
         Insert: {
           created_at?: string
           email: string
           full_name?: string | null
           id: string
+          whatsapp_number?: string | null
         }
         Update: {
           created_at?: string
           email?: string
           full_name?: string | null
           id?: string
+          whatsapp_number?: string | null
         }
         Relationships: []
       }
@@ -1176,6 +1179,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_ticket_agent_contact: {
+        Args: { _token: string }
+        Returns: {
+          email: string
+          full_name: string
+          whatsapp_number: string
+        }[]
+      }
       get_ticket_by_token: {
         Args: { _token: string }
         Returns: {
