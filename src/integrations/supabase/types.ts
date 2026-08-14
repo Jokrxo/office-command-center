@@ -283,6 +283,9 @@ export type Database = {
       }
       claims: {
         Row: {
+          admin_authorised: boolean
+          admin_authorised_at: string | null
+          admin_authorised_by: string | null
           amount: number | null
           approved_on: string | null
           approver: string | null
@@ -292,11 +295,19 @@ export type Database = {
           created_by: string | null
           description: string | null
           id: string
+          management_approved: boolean
+          management_approved_at: string | null
+          management_approved_by: string | null
+          paid_on: string | null
+          payment_due_date: string | null
           status: string
           submitted_on: string
           updated_at: string
         }
         Insert: {
+          admin_authorised?: boolean
+          admin_authorised_at?: string | null
+          admin_authorised_by?: string | null
           amount?: number | null
           approved_on?: string | null
           approver?: string | null
@@ -306,11 +317,19 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           id?: string
+          management_approved?: boolean
+          management_approved_at?: string | null
+          management_approved_by?: string | null
+          paid_on?: string | null
+          payment_due_date?: string | null
           status?: string
           submitted_on?: string
           updated_at?: string
         }
         Update: {
+          admin_authorised?: boolean
+          admin_authorised_at?: string | null
+          admin_authorised_by?: string | null
           amount?: number | null
           approved_on?: string | null
           approver?: string | null
@@ -320,6 +339,11 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           id?: string
+          management_approved?: boolean
+          management_approved_at?: string | null
+          management_approved_by?: string | null
+          paid_on?: string | null
+          payment_due_date?: string | null
           status?: string
           submitted_on?: string
           updated_at?: string
@@ -1101,6 +1125,9 @@ export type Database = {
       }
       travel_claims: {
         Row: {
+          admin_authorised: boolean
+          admin_authorised_at: string | null
+          admin_authorised_by: string | null
           amount: number | null
           authorised: boolean
           claim_date: string
@@ -1110,14 +1137,22 @@ export type Database = {
           destination: string
           distance_km: number | null
           id: string
+          management_approved: boolean
+          management_approved_at: string | null
+          management_approved_by: string | null
           notes: string | null
           origin: string
           paid: boolean
+          paid_on: string | null
+          payment_due_date: string | null
           rate_per_km: number
           staff_member: string
           updated_at: string
         }
         Insert: {
+          admin_authorised?: boolean
+          admin_authorised_at?: string | null
+          admin_authorised_by?: string | null
           amount?: number | null
           authorised?: boolean
           claim_date?: string
@@ -1127,14 +1162,22 @@ export type Database = {
           destination: string
           distance_km?: number | null
           id?: string
+          management_approved?: boolean
+          management_approved_at?: string | null
+          management_approved_by?: string | null
           notes?: string | null
           origin: string
           paid?: boolean
+          paid_on?: string | null
+          payment_due_date?: string | null
           rate_per_km?: number
           staff_member: string
           updated_at?: string
         }
         Update: {
+          admin_authorised?: boolean
+          admin_authorised_at?: string | null
+          admin_authorised_by?: string | null
           amount?: number | null
           authorised?: boolean
           claim_date?: string
@@ -1144,9 +1187,14 @@ export type Database = {
           destination?: string
           distance_km?: number | null
           id?: string
+          management_approved?: boolean
+          management_approved_at?: string | null
+          management_approved_by?: string | null
           notes?: string | null
           origin?: string
           paid?: boolean
+          paid_on?: string | null
+          payment_due_date?: string | null
           rate_per_km?: number
           staff_member?: string
           updated_at?: string
@@ -1179,6 +1227,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_payment_due: { Args: { _d: string }; Returns: string }
       get_ticket_agent_contact: {
         Args: { _token: string }
         Returns: {
