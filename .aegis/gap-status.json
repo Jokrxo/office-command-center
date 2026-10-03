@@ -1,1 +1,8 @@
-{"schemaVersion":1,"repo":"office-command-center","status":"Not Started","updatedAt":"2026-10-03T13:00:00Z","updatedBy":"aegis-hub","notes":"P1 operational command surface"}
+{
+  "schemaVersion": 1,
+  "repo": "office-command-center",
+  "status": "Not Started",
+  "updatedAt": "2026-10-03T13:05:00Z",
+  "updatedBy": "aegis-hub",
+  "notes": "Registered in A.E.G.I.S. decentralized system. See prototype-builder Registry and OUTSTANDING_TASKS_GROK.md."
+}
