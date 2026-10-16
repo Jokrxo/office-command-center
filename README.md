@@ -1,0 +1,72 @@
+# Office Command Center
+
+Local development setup for the Office Command Center (TanStack Start + Vite + React + Supabase).
+
+## Prerequisites
+
+- Node.js 20+ (recommended)
+- npm (comes with Node.js)
+
+> **Note:** This project was originally set up with Bun (`bun.lockb` is present), but **npm works fine**.
+
+## Quick Start
+
+### 1. Go into the correct folder
+
+The project is nested one level deep:
+
+```bash
+cd C:\Users\zulub\Downloads\office-command-center-main\office-command-center-main
+```
+
+### 2. Install dependencies
+
+Because of peer dependency conflicts (Vite 7), use:
+
+```bash
+npm install --legacy-peer-deps
+```
+
+### 3. Start the development server
+
+```bash
+npm run dev
+```
+
+The app will usually be available at:
+
+- http://localhost:5173
+
+---
+
+## Available Scripts
+
+| Command                    | Description                          |
+|---------------------------|--------------------------------------|
+| `npm run dev`             | Start development server (Vite)     |
+| `npm run build`           | Production build                     |
+| `npm run build:dev`       | Development-mode build               |
+| `npm run preview`         | Preview the production build         |
+| `npm run lint`            | Run ESLint                           |
+| `npm run format`          | Format code with Prettier            |
+
+---
+
+## Important Notes
+
+- Always run commands from the **inner** `office-command-center-main` folder (the one that contains `package.json`).
+- If you see `Missing script: "dev"`, you are in the wrong directory.
+- Use `--legacy-peer-deps` when installing to avoid Vite peer dependency errors.
+- A `.env` file is already present. Check it if you need to update Supabase credentials.
+
+## Troubleshooting
+
+| Problem                          | Solution                                      |
+|----------------------------------|-----------------------------------------------|
+| `Missing script: "dev"`          | You are in the wrong folder. `cd` into the inner project folder. |
+| `ERESOLVE` / peer dependency error | Use `npm install --legacy-peer-deps`         |
+| Port already in use              | Kill the process using the port or change it in `vite.config.ts` |
+
+---
+
+Happy building!
