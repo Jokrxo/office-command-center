@@ -16,21 +16,32 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [hasSession, setHasSession] = useState(false);
 
   const goToWorkspace = () => nav({ to: "/dashboard", replace: true });
 
   useEffect(() => {
+    let active = true;
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session) goToWorkspace();
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      setHasSession(Boolean(session));
+      if (event === "SIGNED_IN" && session) goToWorkspace();
     });
 
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) goToWorkspace();
-    });
+    supabase.auth.getSession()
+      .then(({ data: { session } }) => {
+        if (active) setHasSession(Boolean(session));
+      })
+      .catch(() => {
+        if (active) setHasSession(false);
+      });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, [nav]);
 
   const submit = async (e: React.FormEvent) => {
@@ -38,14 +49,23 @@ function AuthPage() {
     setBusy(true);
     try {
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email, password,
+        if (hasSession) {
+          const { error: signOutError } = await supabase.auth.signOut();
+          if (signOutError) throw signOutError;
+        }
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(), password,
           options: { emailRedirectTo: `${window.location.origin}/`, data: { full_name: fullName } },
         });
         if (error) throw error;
+        if (!data.session) {
+          toast.success("Account created. Check your email to confirm your account before signing in.");
+          setMode("signin");
+          return;
+        }
         toast.success("Account created");
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         await logAudit({ module: "auth", action: "login" });
       }
@@ -66,14 +86,20 @@ function AuthPage() {
           <p className="text-sm text-white/70">Office Operations Platform</p>
         </div>
         <div className="bg-card rounded-xl shadow-xl border border-border p-6">
-          <div className="flex gap-1 p-1 bg-muted rounded-md mb-5">
+          <div role="tablist" aria-label="Authentication mode" className="flex gap-1 p-1 bg-muted rounded-md mb-5">
             {(["signin", "signup"] as const).map((m) => (
               <button key={m} type="button" onClick={() => setMode(m)}
+                role="tab" aria-selected={mode === m}
                 className={`flex-1 py-1.5 text-sm rounded ${mode === m ? "bg-card shadow-sm font-medium" : "text-muted-foreground"}`}>
                 {m === "signin" ? "Sign in" : "Sign up"}
               </button>
             ))}
           </div>
+          {hasSession && (
+            <Button type="button" variant="outline" className="w-full mb-4" onClick={goToWorkspace}>
+              Continue to workspace
+            </Button>
+          )}
           <form onSubmit={submit} className="space-y-4">
             {mode === "signup" && (
               <div className="space-y-1.5">
