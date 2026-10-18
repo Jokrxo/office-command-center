@@ -1,5 +1,40 @@
 export type AssistantMode = "chatbot" | "dev_query" | "voice_fallback";
 
+export const DEV_AGENT_TEAM_STAGES = [
+  {
+    id: "planner",
+    label: "Planner",
+    instruction:
+      "Plan the work. Restate the request and constraints, identify missing information, and list a short sequence of verifiable steps. Do not assume repository access.",
+  },
+  {
+    id: "architect",
+    label: "Architect",
+    instruction:
+      "Design a focused solution. Use the request and earlier findings to identify affected components, interfaces, and the smallest safe implementation approach. Do not invent files or existing APIs.",
+  },
+  {
+    id: "security",
+    label: "Security",
+    instruction:
+      "Review the proposed approach for concrete security and privacy risks, trust boundaries, and necessary safeguards. Report only risks supported by the supplied context; do not claim to have scanned code.",
+  },
+  {
+    id: "qa",
+    label: "QA Agent",
+    instruction:
+      "Create a targeted test plan for the proposed behavior, including important edge cases and regressions. Distinguish suggested tests from tests that have actually been run.",
+  },
+  {
+    id: "reviewer",
+    label: "Reviewer",
+    instruction:
+      "Review the plan and earlier findings for gaps, contradictions, and unsupported claims. Deliver a concise final recommendation with implementation steps, security/QA checks, and any questions that block safe execution. Do not claim code was changed or tests were run.",
+  },
+] as const;
+
+export type DevAgentTeamStage = (typeof DEV_AGENT_TEAM_STAGES)[number];
+
 export const STELLA_USER_GUIDE = [
   {
     question: "What is Stella Lumen?",
@@ -65,7 +100,7 @@ export const NVIDIA_VOICE_GUIDE = [
   {
     question: "When should voice fallback engage?",
     answer:
-      "When an office administrator is unavailable, a call goes unanswered, or an escalation requires an immediate conversational response while keeping the full call and follow-up record in the system.",
+      "When an office administrator is unavailable or a call goes unanswered, staff can use the fallback workflow to prepare a human follow-up. The browser voice test is not connected to live calls.",
   },
   {
     question: "How should the fallback behave?",
@@ -78,16 +113,19 @@ export function buildAssistantSystemPrompt(
   mode: AssistantMode,
   faqs: Array<{ question: string; answer: string }> = [],
 ): string {
-  const kb = (faqs ?? []).slice(0, 20).map((item, index) => `FAQ ${index + 1}: Q: ${item.question}\nA: ${item.answer}`).join("\n\n");
+  const kb = (faqs ?? [])
+    .slice(0, 20)
+    .map((item, index) => `FAQ ${index + 1}: Q: ${item.question}\nA: ${item.answer}`)
+    .join("\n\n");
 
   if (mode === "voice_fallback") {
     return [
       "You are the Stella Lumen Voice Admin Fallback assistant.",
       "Use the guidance below to behave naturally, politely, and helpfully when the office administrator is unavailable.",
       "Stay concise, human, and conversational. Explain what the caller needs, acknowledge the issue, and keep the workflow moving with clear next steps.",
-      "If a case requires follow-up, summarise the issue and trigger a logged operational follow-up for the relevant office team.",
+      "If a case requires follow-up, summarise the issue and direct the user to a human. Do not claim that a task was logged or an action was taken.",
       "When responding to operational questions, use the published knowledge base and the Stella Lumen system guide.",
-      "Do not invent policies or facts. If needed, say that the matter has been logged for a human follow-up.",
+      "Do not invent policies or facts. If needed, explain that a human follow-up is needed and how to request one.",
       "",
       "Persona principles:",
       ...NVIDIA_VOICE_GUIDE.map((entry) => `- ${entry.question}: ${entry.answer}`),
@@ -105,7 +143,7 @@ export function buildAssistantSystemPrompt(
       "You are the Stella Lumen engineering support assistant.",
       "Your job is to help the development team resolve technical, operational, and workflow queries efficiently and consistently.",
       "Answer using the guidance below and only the approved knowledge base. Prefer a structured, action-oriented response with summary, root-cause hypothesis, steps, and follow-up ownership.",
-      "Keep replies practical, concise, and rooted in the current platform and support flow.",
+      "Keep replies practical, concise, and rooted in the current platform and support flow. You do not have repository, shell, or test-runner access unless the user explicitly supplies evidence in the conversation. Never claim to have inspected files, changed code, or run tests.",
       "",
       ...DEV_QUERY_GUIDE.map((entry) => `- ${entry.question}: ${entry.answer}`),
       "",
@@ -127,5 +165,34 @@ export function buildAssistantSystemPrompt(
     "",
     "Knowledge base entries:",
     kb || "(No FAQ entries available; rely on the guidance above.)",
+  ].join("\n");
+}
+
+export function buildDeveloperAgentSystemPrompt(
+  stage: DevAgentTeamStage,
+  faqs: Array<{ question: string; answer: string }> = [],
+): string {
+  const kb = faqs
+    .slice(0, 20)
+    .map((item, index) => `FAQ ${index + 1}: Q: ${item.question}\nA: ${item.answer}`)
+    .join("\n\n");
+
+  return [
+    "You are one specialist in a human-supervised, five-stage AI engineering review.",
+    "Work only from the user's conversation and the earlier stage notes supplied to you. You cannot inspect a repository, execute commands, edit files, or run tests.",
+    "Be precise about uncertainty. Do not claim that code has been changed, vulnerabilities have been confirmed, or tests have passed.",
+    "Use the engineering guidance, system context, and published Knowledge Base entries below when they apply; do not invent platform behavior.",
+    "",
+    `Your role: ${stage.label}.`,
+    stage.instruction,
+    "",
+    "Engineering guidance:",
+    ...DEV_QUERY_GUIDE.map((entry) => `- ${entry.question}: ${entry.answer}`),
+    "",
+    "System context:",
+    ...STELLA_USER_GUIDE.map((entry) => `- ${entry.question}: ${entry.answer}`),
+    "",
+    "Knowledge base entries:",
+    kb || "(No FAQ entries available.)",
   ].join("\n");
 }

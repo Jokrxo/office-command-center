@@ -79,14 +79,18 @@ function CallsPage() {
   };
 
   const engageAiFallback = async (row: Call) => {
-    const nextRemarks = row.remarks ? `${row.remarks} | AI admin fallback engaged via PersonaPlex voice assist` : "AI admin fallback engaged via PersonaPlex voice assist";
-    const { error } = await supabase.from("call_logs").update({
-      response_status: "in_progress",
-      call_status: "ringing",
-      remarks: nextRemarks,
-    }).eq("id", row.id);
+    const followUpNote =
+      "AI-assisted follow-up requested; staff must contact the caller. No live PersonaPlex call was started.";
+    const nextRemarks = row.remarks ? `${row.remarks} | ${followUpNote}` : followUpNote;
+    const { error } = await supabase
+      .from("call_logs")
+      .update({
+        response_status: "in_progress",
+        remarks: nextRemarks,
+      })
+      .eq("id", row.id);
     if (error) return toast.error(error.message);
-    toast.success("Office admin fallback activated for the VoIP queue.");
+    toast.success("AI-assisted follow-up marked. Staff must contact the caller.");
     load();
   };
 
@@ -239,7 +243,7 @@ function CallsPage() {
                     <div className="flex flex-col gap-2">
                       {(["pending", "no_response"].includes(r.response_status) || r.call_status === "missed") && (
                         <Button variant="outline" size="sm" onClick={() => engageAiFallback(r)} className="h-7 px-2 text-[10px]">
-                          AI fallback
+                          Prepare AI follow-up
                         </Button>
                       )}
                       <Select value={r.response_status} onValueChange={(v) => updateStatus(r.id, v)}>

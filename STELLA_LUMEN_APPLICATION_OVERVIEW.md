@@ -6,7 +6,7 @@ Stella Lumen is an Office Command Center for coordinating client support and int
 
 The application includes AI-assisted support, developer-query, and VoIP-fallback chat modes. These modes use Stella Lumen guidance and published knowledge-base content to help users find answers and structure next steps. Human staff remain responsible for operational decisions and final resolution.
 
-The current implementation provides a foundation for scalable query handling and AI-assisted follow-up. It does not yet constitute a production, autonomous call-answering or multi-agent orchestration service. Live voice processing, automatic high-volume ingestion and routing, and external agent orchestration require further integration and operational validation before being represented as active capabilities.
+The current implementation provides a foundation for scalable query handling and AI-assisted follow-up. It does not constitute a production, autonomous call-answering or 68-agent orchestration service. The developer assistant includes an opt-in, five-stage AI review workflow inspired by the reference article's Planner, Architect, Security, QA, and Reviewer pipeline. The stages exchange generated review notes but cannot inspect the repository, run tests, or modify code. Live voice processing, automatic high-volume ingestion and routing, and external agent orchestration require further integration and operational validation before being represented as active capabilities.
 
 ## Strategic Objectives
 
@@ -30,11 +30,11 @@ Queries can be classified, prioritised, assigned a lifecycle status, commented o
 
 The call log records call status, caller details, duration, response status, and follow-up notes. The application includes a VoIP-fallback assistant mode and an action to mark a call for AI-assisted follow-up when the office administrator is unavailable.
 
-The authenticated application includes a browser test page that opens a separately hosted NVIDIA PersonaPlex web UI for microphone-based model testing. The current fallback action updates the call record; it does not answer a live call or route call audio to PersonaPlex. Production voice fallback will require integration with the telephony provider's live call/media workflow, secure configuration, and end-to-end testing.
+The authenticated application includes a browser test page that opens a separately hosted NVIDIA PersonaPlex web UI for microphone-based model testing. The page provides editable office-reception and customer-support text prompts to copy into the hosted UI; voice selection remains in that UI. The call-log follow-up action marks staff follow-up as requested and does not answer a live call or route call audio to PersonaPlex. Production voice fallback will require integration with the telephony provider's live call/media workflow, secure configuration, and end-to-end testing.
 
 ### Developer Query Assistance
 
-The developer-query assistant mode provides a focused prompt for technical triage, incident summaries, root-cause hypotheses, remediation steps, and follow-up planning. It is an aid to the development team, not an autonomous code deployment or issue-resolution agent. Technical recommendations should be reviewed by an authorised team member and recorded in the relevant work item.
+The developer-query assistant mode provides a focused prompt for technical triage, incident summaries, root-cause hypotheses, remediation steps, and follow-up planning. An optional five-stage review chains Planner, Architect, Security, QA, and Reviewer model calls and presents each stage's notes. This is a supervised prompt workflow, not 68 independent agents, repository-aware code review, automated testing, or an autonomous code deployment or issue-resolution agent. Technical recommendations should be verified by an authorised team member and recorded in the relevant work item.
 
 ### Knowledge and AI
 
@@ -88,7 +88,7 @@ Establish a baseline before rollout and monitor:
 2. Validate support and developer modes against representative questions, including unknown and sensitive requests.
 3. Complete the telephony and voice-model integration before promising live automated call answering.
 4. Add and verify bulk intake, ownership, reminders, and reporting where mass-query processing is required.
-5. Pilot with staff, review quality and safety measures, then expand access based on results.
+5. Pilot the five-stage developer review with staff, review quality and safety measures, then expand access based on results.
 
 ## Customer-Facing Summary
 

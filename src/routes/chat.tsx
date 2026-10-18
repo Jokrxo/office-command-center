@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DEV_AGENT_TEAM_STAGES } from "@/lib/stellaAiGuides";
 import { Building2, Send, Bot, User, PhoneCall, Code2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/chat")({
 interface Msg { role: "user" | "assistant"; content: string }
 
 type ChatMode = "support" | "dev" | "voice";
+type DevWorkflow = "quick" | "agent_team";
 
 const chatModes: Array<{ id: ChatMode; label: string; icon: typeof Bot; description: string }> = [
   { id: "support", label: "Support", icon: Bot, description: "Support guidance and Stella Lumen workflows" },
@@ -33,6 +35,7 @@ function ChatPage() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<ChatMode>("support");
+  const [devWorkflow, setDevWorkflow] = useState<DevWorkflow>("quick");
   const sessionId = useRef<string>(crypto.randomUUID());
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -51,7 +54,12 @@ function ChatPage() {
     try {
       const remoteMode = mode === "dev" ? "dev_query" : mode === "voice" ? "voice_fallback" : "chatbot";
       const { data, error } = await supabase.functions.invoke("ai-assistant", {
-        body: { mode: remoteMode, messages: next, faqs: faqData ?? [] },
+        body: {
+          mode: remoteMode,
+          messages: next,
+          faqs: faqData ?? [],
+          ...(mode === "dev" && { workflow: devWorkflow }),
+        },
       });
       if (error) throw error;
       const reply = (data as { reply?: string }).reply ?? "I couldn't find an answer.";
@@ -111,6 +119,36 @@ function ChatPage() {
               })}
             </div>
           </div>
+          {mode === "dev" && (
+            <div className="border-b border-border px-4 py-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs text-muted-foreground">Developer workflow</span>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={devWorkflow === "quick" ? "default" : "outline"}
+                  onClick={() => setDevWorkflow("quick")}
+                >
+                  Quick assist
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={devWorkflow === "agent_team" ? "default" : "outline"}
+                  title={DEV_AGENT_TEAM_STAGES.map((stage) => stage.label).join(" → ")}
+                  onClick={() => setDevWorkflow("agent_team")}
+                >
+                  5-stage AI team review
+                </Button>
+              </div>
+              {devWorkflow === "agent_team" && (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Planner → Architect → Security → QA Agent → Reviewer. Runs five sequential AI
+                  requests; it does not inspect code, run tests, or make changes.
+                </p>
+              )}
+            </div>
+          )}
           <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-[400px] max-h-[60vh]">
             {messages.map((m, i) => (
               <div key={i} className={`flex gap-2 ${m.role === "user" ? "flex-row-reverse" : ""}`}>

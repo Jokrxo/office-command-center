@@ -6,13 +6,29 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ExternalLink, Info, Mic, Server } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
+import { ClipboardCopy, ExternalLink, Info, Mic, Server } from "lucide-react";
 
 export const Route = createFileRoute("/_app/voice-test")({
   component: VoiceTestPage,
 });
 
 const DEFAULT_PERSONAPLEX_URL = import.meta.env.VITE_PERSONAPLEX_URL || "https://localhost:8998";
+
+const ROLE_PROMPTS = {
+  receptionist:
+    "You are Stella Lumen's office receptionist. Greet the caller naturally, listen without interrupting, ask one question at a time, and help identify the right team or next step. Use only approved office guidance. Do not claim an issue was logged, a call was transferred, or an action was completed. For unresolved matters, explain how to reach a human or submit a support ticket.",
+  support:
+    "You are Stella Lumen's customer support assistant. Listen actively and respond conversationally. Use only the approved Stella Lumen guidance provided to you; do not invent policies, account details, or service commitments. Ask concise clarifying questions when needed. Do not claim to have created or updated a ticket. Direct unresolved or sensitive issues to the human support team.",
+} as const;
 
 function getValidPersonaPlexUrl(value: string): string | null {
   try {
@@ -35,7 +51,20 @@ function getValidPersonaPlexUrl(value: string): string | null {
 
 function VoiceTestPage() {
   const [serverUrl, setServerUrl] = useState(DEFAULT_PERSONAPLEX_URL);
+  const [rolePreset, setRolePreset] = useState<"receptionist" | "support" | "custom">(
+    "receptionist",
+  );
+  const [rolePrompt, setRolePrompt] = useState<string>(ROLE_PROMPTS.receptionist);
   const validServerUrl = useMemo(() => getValidPersonaPlexUrl(serverUrl), [serverUrl]);
+
+  const copyRolePrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(rolePrompt);
+      toast.success("Role prompt copied");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not copy the role prompt");
+    }
+  };
 
   return (
     <AppLayout title="PersonaPlex Voice Test">
@@ -98,6 +127,57 @@ function VoiceTestPage() {
         </Card>
 
         <Card className="space-y-4 p-5">
+          <div>
+            <h2 className="font-semibold">Choose a role prompt</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              PersonaPlex combines a text role prompt with a separate voice prompt. Customize the
+              role here, copy it into the hosted model UI, and choose one of that server&apos;s
+              available voices there.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="role-preset">Starting role</Label>
+            <Select
+              value={rolePreset}
+              onValueChange={(value: "receptionist" | "support" | "custom") => {
+                setRolePreset(value);
+                if (value !== "custom") setRolePrompt(ROLE_PROMPTS[value]);
+              }}
+            >
+              <SelectTrigger id="role-preset">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="receptionist">Office receptionist</SelectItem>
+                <SelectItem value="support">Customer support</SelectItem>
+                <SelectItem value="custom">Custom role</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="role-prompt">PersonaPlex text prompt</Label>
+            <Textarea
+              id="role-prompt"
+              rows={6}
+              value={rolePrompt}
+              onChange={(event) => {
+                setRolePreset("custom");
+                setRolePrompt(event.target.value);
+              }}
+            />
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => void copyRolePrompt()}
+            disabled={!rolePrompt.trim()}
+          >
+            <ClipboardCopy className="mr-2 h-4 w-4" />
+            Copy role prompt
+          </Button>
+        </Card>
+
+        <Card className="space-y-4 p-5">
           <h2 className="font-semibold">Before you test</h2>
           <ol className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
             <li>
@@ -114,10 +194,8 @@ function VoiceTestPage() {
               certificate warning if you understand and trust that local server.
             </li>
             <li>
-              In the PersonaPlex UI, choose a voice and enter a role prompt such as: &quot;You are
-              Stella Lumen&apos;s office support assistant. Greet the caller, ask how you can help,
-              use only approved office guidance, and direct unresolved issues to a human
-              follow-up.&quot;
+              In the PersonaPlex UI, choose one of the server&apos;s available voice prompts and
+              paste the role prompt copied above.
             </li>
           </ol>
           <p className="text-sm">
@@ -134,9 +212,10 @@ function VoiceTestPage() {
         </Card>
 
         <p className="text-xs text-muted-foreground">
-          This is a browser-to-model test only. Live VoIP routing, automatic
-          administrator-availability detection, and call logging from PersonaPlex are not part of
-          this test page.
+          PersonaPlex supports natural full-duplex conversation with role and voice prompting. This
+          page configures a text prompt only; the hosted PersonaPlex UI controls voice selection.
+          Live VoIP routing, administrator-availability detection, and call logging from PersonaPlex
+          are not part of this test page.
         </p>
       </div>
     </AppLayout>
