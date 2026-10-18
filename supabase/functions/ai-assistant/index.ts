@@ -1,6 +1,10 @@
-// Lovable AI Gateway: handles two modes
+import { buildAssistantSystemPrompt, type AssistantMode } from "../../../src/lib/stellaAiGuides.ts";
+
+// Lovable AI Gateway: handles four modes
 //   { mode: "suggest_reply", ticket: {...}, context: [{question,answer}] }
 //   { mode: "chatbot", messages: [...], faqs: [{question,answer}] }
+//   { mode: "dev_query", messages: [...], faqs: [{question,answer}] }
+//   { mode: "voice_fallback", messages: [...], faqs: [{question,answer}] }
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -17,6 +21,8 @@ Deno.serve(async (req) => {
     let systemPrompt = "";
     let userMessages: Array<{ role: string; content: string }> = [];
 
+    const normalizedMode = (mode as AssistantMode | undefined) ?? "chatbot";
+
     if (mode === "suggest_reply") {
       systemPrompt = `You are a professional customer-support assistant. Draft a concise, courteous reply to the customer's ticket. Use any provided knowledge-base entries as guidance. Keep it under 150 words. Do not invent product details. Sign off as "Support Team".`;
       const kb = (context ?? []).map((c: { question: string; answer: string }, i: number) =>
@@ -25,10 +31,8 @@ Deno.serve(async (req) => {
         role: "user",
         content: `Ticket #${ticket.ticket_number}\nFrom: ${ticket.customer_name}\nSubject: ${ticket.subject}\nCategory: ${ticket.category}\nPriority: ${ticket.priority}\n\nDescription:\n${ticket.description}\n\nRelevant knowledge base:\n${kb}\n\nDraft a reply:`
       }];
-    } else if (mode === "chatbot") {
-      const kb = (faqs ?? []).slice(0, 20).map((c: { question: string; answer: string }, i: number) =>
-        `FAQ ${i + 1}: Q: ${c.question}\nA: ${c.answer}`).join("\n\n") || "(no FAQs available)";
-      systemPrompt = `You are a friendly support chatbot. Answer the user's question using ONLY the FAQ entries below. If the answer isn't in the FAQs, say "I don't have that information yet — would you like to create a support ticket?" and offer to help. Keep replies concise.\n\nKnowledge base:\n${kb}`;
+    } else if (normalizedMode === "chatbot" || normalizedMode === "dev_query" || normalizedMode === "voice_fallback") {
+      systemPrompt = buildAssistantSystemPrompt(normalizedMode, faqs ?? []);
       userMessages = messages ?? [];
     } else {
       return new Response(JSON.stringify({ error: "Invalid mode" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });

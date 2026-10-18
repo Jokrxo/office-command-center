@@ -39,6 +39,10 @@ The app will usually be available at:
 
 ---
 
+## Application Overview
+
+See the final draft overview here: [STELLA_LUMEN_APPLICATION_OVERVIEW.md](./STELLA_LUMEN_APPLICATION_OVERVIEW.md).
+
 ## Available Scripts
 
 | Command                    | Description                          |

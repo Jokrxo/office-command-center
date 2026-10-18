@@ -78,6 +78,18 @@ function CallsPage() {
     load();
   };
 
+  const engageAiFallback = async (row: Call) => {
+    const nextRemarks = row.remarks ? `${row.remarks} | AI admin fallback engaged via PersonaPlex voice assist` : "AI admin fallback engaged via PersonaPlex voice assist";
+    const { error } = await supabase.from("call_logs").update({
+      response_status: "in_progress",
+      call_status: "ringing",
+      remarks: nextRemarks,
+    }).eq("id", row.id);
+    if (error) return toast.error(error.message);
+    toast.success("Office admin fallback activated for the VoIP queue.");
+    load();
+  };
+
   // Simulate an incoming VoIP call by POSTing to the public webhook with Twilio-shaped payloads.
   const simulate = async () => {
     if (!sim.caller_number) return toast.error("Caller number required");
@@ -221,10 +233,17 @@ function CallsPage() {
                   <td className="px-4 py-3 text-muted-foreground max-w-xs truncate">{r.looking_for || r.message || "—"}</td>
                   <td className="px-4 py-3 text-xs text-muted-foreground">{r.duration_seconds ? `${r.duration_seconds}s` : "—"}</td>
                   <td className="px-4 py-3">
-                    <Select value={r.response_status} onValueChange={(v) => updateStatus(r.id, v)}>
-                      <SelectTrigger className="h-7 w-36 text-xs"><SelectValue /></SelectTrigger>
-                      <SelectContent>{STATUSES.map((s) => <SelectItem key={s} value={s}>{s.replace(/_/g, " ")}</SelectItem>)}</SelectContent>
-                    </Select>
+                    <div className="flex flex-col gap-2">
+                      {(["pending", "no_response"].includes(r.response_status) || r.call_status === "missed") && (
+                        <Button variant="outline" size="sm" onClick={() => engageAiFallback(r)} className="h-7 px-2 text-[10px]">
+                          AI fallback
+                        </Button>
+                      )}
+                      <Select value={r.response_status} onValueChange={(v) => updateStatus(r.id, v)}>
+                        <SelectTrigger className="h-7 w-36 text-xs"><SelectValue /></SelectTrigger>
+                        <SelectContent>{STATUSES.map((s) => <SelectItem key={s} value={s}>{s.replace(/_/g, " ")}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </div>
                   </td>
                 </tr>
               );
