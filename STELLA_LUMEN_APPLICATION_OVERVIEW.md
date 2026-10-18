@@ -30,7 +30,7 @@ Queries can be classified, prioritised, assigned a lifecycle status, commented o
 
 The call log records call status, caller details, duration, response status, and follow-up notes. The application includes a VoIP-fallback assistant mode and an action to mark a call for AI-assisted follow-up when the office administrator is unavailable.
 
-The current fallback action updates the call record; it does not answer a live call or stream audio to NVIDIA PersonaPlex. Production voice fallback will require a deployed voice service, integration with the telephony provider's live call/media workflow, secure configuration, and end-to-end testing.
+The authenticated application includes a browser test page that opens a separately hosted NVIDIA PersonaPlex web UI for microphone-based model testing. The current fallback action updates the call record; it does not answer a live call or route call audio to PersonaPlex. Production voice fallback will require integration with the telephony provider's live call/media workflow, secure configuration, and end-to-end testing.
 
 ### Developer Query Assistance
 

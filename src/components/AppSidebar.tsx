@@ -3,7 +3,7 @@ import {
   LayoutDashboard, MessageSquare, ListChecks, PhoneCall, BarChart3,
   ShieldCheck, Target, Calendar, GraduationCap, Receipt, KeyRound,
   Cpu, UserCog, Wallet, Flag, FileSpreadsheet, LogOut, Building2,
-  Ticket, BookOpen, Star, Clock, Car, Timer, UserCircle2,
+  Ticket, BookOpen, Star, Clock, Car, Timer, UserCircle2, Mic,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,7 @@ const groups: Array<{ label: string; items: Array<{ to: string; icon: typeof Lay
       { to: "/queries", icon: MessageSquare, label: "Queries (legacy)" },
       { to: "/actions", icon: ListChecks, label: "Actions" },
       { to: "/calls", icon: PhoneCall, label: "Call Log" },
+      { to: "/voice-test", icon: Mic, label: "PersonaPlex Voice Test" },
     ],
   },
   {

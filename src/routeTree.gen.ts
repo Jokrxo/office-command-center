@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TicketTokenRouteImport } from './routes/ticket.$token'
+import { Route as AppVoiceTestRouteImport } from './routes/_app.voice-test'
 import { Route as AppTravelRouteImport } from './routes/_app.travel'
 import { Route as AppTrainingRouteImport } from './routes/_app.training'
 import { Route as AppTimesheetsRouteImport } from './routes/_app.timesheets'
@@ -69,6 +70,11 @@ const TicketTokenRoute = TicketTokenRouteImport.update({
   id: '/ticket/$token',
   path: '/ticket/$token',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppVoiceTestRoute = AppVoiceTestRouteImport.update({
+  id: '/voice-test',
+  path: '/voice-test',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppTravelRoute = AppTravelRouteImport.update({
   id: '/travel',
@@ -222,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
   '/travel': typeof AppTravelRoute
+  '/voice-test': typeof AppVoiceTestRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/admin/faq': typeof AppAdminFaqRoute
   '/admin/feedback': typeof AppAdminFeedbackRoute
@@ -254,6 +261,7 @@ export interface FileRoutesByTo {
   '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
   '/travel': typeof AppTravelRoute
+  '/voice-test': typeof AppVoiceTestRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/admin/faq': typeof AppAdminFaqRoute
   '/admin/feedback': typeof AppAdminFeedbackRoute
@@ -288,6 +296,7 @@ export interface FileRoutesById {
   '/_app/timesheets': typeof AppTimesheetsRoute
   '/_app/training': typeof AppTrainingRoute
   '/_app/travel': typeof AppTravelRoute
+  '/_app/voice-test': typeof AppVoiceTestRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/_app/admin/faq': typeof AppAdminFaqRoute
   '/_app/admin/feedback': typeof AppAdminFeedbackRoute
@@ -322,6 +331,7 @@ export interface FileRouteTypes {
     | '/timesheets'
     | '/training'
     | '/travel'
+    | '/voice-test'
     | '/ticket/$token'
     | '/admin/faq'
     | '/admin/feedback'
@@ -354,6 +364,7 @@ export interface FileRouteTypes {
     | '/timesheets'
     | '/training'
     | '/travel'
+    | '/voice-test'
     | '/ticket/$token'
     | '/admin/faq'
     | '/admin/feedback'
@@ -387,6 +398,7 @@ export interface FileRouteTypes {
     | '/_app/timesheets'
     | '/_app/training'
     | '/_app/travel'
+    | '/_app/voice-test'
     | '/ticket/$token'
     | '/_app/admin/faq'
     | '/_app/admin/feedback'
@@ -449,6 +461,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ticket/$token'
       preLoaderRoute: typeof TicketTokenRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_app/voice-test': {
+      id: '/_app/voice-test'
+      path: '/voice-test'
+      fullPath: '/voice-test'
+      preLoaderRoute: typeof AppVoiceTestRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/travel': {
       id: '/_app/travel'
@@ -649,6 +668,7 @@ interface AppRouteChildren {
   AppTimesheetsRoute: typeof AppTimesheetsRoute
   AppTrainingRoute: typeof AppTrainingRoute
   AppTravelRoute: typeof AppTravelRoute
+  AppVoiceTestRoute: typeof AppVoiceTestRoute
   AppAdminFaqRoute: typeof AppAdminFaqRoute
   AppAdminFeedbackRoute: typeof AppAdminFeedbackRoute
   AppAdminSlaRoute: typeof AppAdminSlaRoute
@@ -675,6 +695,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppTimesheetsRoute: AppTimesheetsRoute,
   AppTrainingRoute: AppTrainingRoute,
   AppTravelRoute: AppTravelRoute,
+  AppVoiceTestRoute: AppVoiceTestRoute,
   AppAdminFaqRoute: AppAdminFaqRoute,
   AppAdminFeedbackRoute: AppAdminFeedbackRoute,
   AppAdminSlaRoute: AppAdminSlaRoute,

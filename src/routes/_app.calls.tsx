@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AppLayout } from "@/components/AppLayout";
@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Plus, PhoneCall, PhoneIncoming, PhoneOff, PhoneMissed, Radio } from "lucide-react";
+import { Plus, PhoneCall, PhoneIncoming, PhoneOff, PhoneMissed, Radio, Mic } from "lucide-react";
 import { format } from "date-fns";
 
 export const Route = createFileRoute("/_app/calls")({ component: CallsPage });
@@ -152,6 +152,9 @@ function CallsPage() {
       <div className="flex justify-between items-center mb-5">
         <p className="text-sm text-muted-foreground">{rows.length} calls logged</p>
         <div className="flex gap-2">
+          <Button asChild variant="outline">
+            <Link to="/voice-test"><Mic className="h-4 w-4 mr-2" />Test PersonaPlex voice</Link>
+          </Button>
           <Dialog open={simOpen} onOpenChange={setSimOpen}>
             <DialogTrigger asChild>
               <Button variant="outline"><Radio className="h-4 w-4 mr-2" />Simulate incoming call</Button>
