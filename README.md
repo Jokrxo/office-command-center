@@ -45,11 +45,13 @@ See the final draft overview here: [STELLA_LUMEN_APPLICATION_OVERVIEW.md](./STEL
 
 ## PersonaPlex Browser Voice Test
 
-The authenticated app includes a **PersonaPlex Voice Test** page that opens the separate NVIDIA PersonaPlex web UI in a new tab. It offers editable office-reception and support role prompts to copy into that UI, where you select one of the server's available voice prompts. It tests browser microphone conversation with a running model server; it does not route live phone calls or send audio through Stella Lumen.
+The authenticated app includes a **PersonaPlex Voice Test** page that opens the separate NVIDIA PersonaPlex web UI in a new tab. It offers editable office-reception and support role prompts to copy into that UI, where you select one of the server's available voice prompts. This is a prompt-and-launch helper only: it does not provide an in-app model session, route live phone calls, or send audio through Stella Lumen.
 
 To configure the server address, set `VITE_PERSONAPLEX_URL` in your local `.env` file (for example, `https://localhost:8998`) and restart the dev server. If unset, the voice test page defaults to `https://localhost:8998`. The test page also lets you enter another HTTPS server address at runtime.
 
 PersonaPlex itself must be installed and running separately on supported NVIDIA GPU hardware. Follow the [official NVIDIA PersonaPlex setup](https://github.com/NVIDIA/personaplex), including model-license acceptance and Hugging Face authentication. Use HTTPS and grant microphone permission in the browser.
+
+The target is to add both authenticated in-app voice and AI-assisted inbound calls. Neither live integration is complete. See the [PersonaPlex integration handover](./docs/PERSONAPLEX_INTEGRATION_HANDOVER.md), [development workflow](./docs/DEVELOPMENT_WORKFLOW.md), and [Devin integration prompt](./.github/prompts/personaplex-full-integration.prompt.md) for current gaps, external prerequisites, and the staged implementation process.
 
 The developer assistant also offers an opt-in **5-stage AI team review** (Planner, Architect, Security, QA Agent, Reviewer). It makes five sequential model requests and returns their review notes; it does not access the repository, execute tests, modify code, or instantiate the 68 autonomous agents described in the reference article. Human review and normal development tools are still required.
 
@@ -71,7 +73,7 @@ The developer assistant also offers an opt-in **5-stage AI team review** (Planne
 - Always run commands from the **inner** `office-command-center-main` folder (the one that contains `package.json`).
 - If you see `Missing script: "dev"`, you are in the wrong directory.
 - Use `--legacy-peer-deps` when installing to avoid Vite peer dependency errors.
-- A `.env` file is already present. Check it if you need to update Supabase credentials.
+- Do not commit `.env` or other local environment files. The Supabase publishable key is intended for the browser when protected by Row Level Security; the Supabase service-role key and model/provider credentials must remain server-side.
 
 ## Troubleshooting
 
