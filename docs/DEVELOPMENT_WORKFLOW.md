@@ -34,6 +34,15 @@ This workflow adapts the reusable discovery, implementation, collaboration, and 
 - Never merge an external `main` branch or accept an incoming branch wholesale without reviewing its full diff and obtaining explicit approval.
 - Leave a concise findings and handover summary in plain English, including deployment/dashboard/DNS actions, remaining blockers, and verification results.
 
+## Two-repository publishing
+
+The original `Jokrxo/office-command-center` repository is the saved local-clone version and retains its existing history. `Stella-lumen/Query-Management-System` is a separate, sanitized collaboration repository with a history-free lineage.
+
+- Never push or merge the original Git history into the Stella-lumen repository. The original history contained an `.env` with a Google Maps API key; rotate or restrict that key, and do not treat a clean snapshot as a substitute for rotation.
+- Only publish to either repository when the owner explicitly authorizes it. Use a focused branch and PR for the original repository; do not merge without approval.
+- Sync only reviewed, approved source and documentation files into the partner repository, then commit there independently. Exclude `.git`, `.env*`, secrets, unreviewed PDFs, model weights/assets, nested upstream Git metadata, caches, temporary files, and unrelated untracked content.
+- Verify each destination's commit contents and push status independently. If an account lacks permission, stop and report the blocker; do not work around access controls.
+
 ## Completion checklist
 
 - [ ] Relevant code paths and data flow were reviewed.
