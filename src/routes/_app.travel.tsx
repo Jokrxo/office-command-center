@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { lookupDistance } from "@/lib/maps.functions";
+import { cycleLabel, paymentDueDate } from "@/lib/claimCycle";
 
 export const Route = createFileRoute("/_app/travel")({ component: TravelClaimsPage });
 
@@ -36,6 +37,9 @@ type Row = {
   paid: boolean;
   notes: string | null;
   created_by: string | null;
+  payment_due_date: string | null;
+  management_approved: boolean;
+  admin_authorised: boolean;
 };
 
 const EMPTY: Partial<Row> = {
@@ -52,7 +56,7 @@ const EMPTY: Partial<Row> = {
 };
 
 function TravelClaimsPage() {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isManager } = useAuth();
   const lookup = useServerFn(lookupDistance);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -116,7 +120,8 @@ function TravelClaimsPage() {
       destination: form.destination ?? "",
       distance_km: Number(form.distance_km ?? 0),
       rate_per_km: Number(form.rate_per_km ?? RATE_PER_KM),
-      authorised: !!form.authorised,
+      management_approved: !!form.management_approved,
+      admin_authorised: !!form.admin_authorised,
       paid: !!form.paid,
       notes: form.notes || null,
       ...(editing ? {} : { created_by: user?.id ?? null }),
@@ -234,13 +239,21 @@ function TravelClaimsPage() {
                         value={form.notes ?? ""}
                         onChange={(e) => setForm({ ...form, notes: e.target.value })} />
                     </div>
+                    <p className="md:col-span-2 text-xs text-muted-foreground">
+                      Payable: <strong>{cycleLabel(paymentDueDate(form.claim_date || new Date().toISOString().slice(0, 10)))}</strong> — requires management and office administrator sign-off.
+                    </p>
                     <label className="flex items-center gap-2 text-sm">
-                      <Checkbox checked={!!form.authorised}
-                        onCheckedChange={(v) => setForm({ ...form, authorised: !!v })} />
-                      Authorised
+                      <Checkbox checked={!!form.management_approved} disabled={!isManager}
+                        onCheckedChange={(v) => setForm({ ...form, management_approved: !!v })} />
+                      Management approved
                     </label>
                     <label className="flex items-center gap-2 text-sm">
-                      <Checkbox checked={!!form.paid}
+                      <Checkbox checked={!!form.admin_authorised} disabled={!isAdmin}
+                        onCheckedChange={(v) => setForm({ ...form, admin_authorised: !!v })} />
+                      Office admin authorised
+                    </label>
+                    <label className="flex items-center gap-2 text-sm">
+                      <Checkbox checked={!!form.paid} disabled={!isAdmin || !(form.management_approved && form.admin_authorised)}
                         onCheckedChange={(v) => setForm({ ...form, paid: !!v })} />
                       Paid
                     </label>
@@ -269,7 +282,7 @@ function TravelClaimsPage() {
               <table className="w-full text-sm">
                 <thead className="bg-muted/40 border-b border-border">
                   <tr>
-                    {["Date","Staff","Description","Origin","Destination","Distance","Amount","Auth","Paid",""].map((h) => (
+                    {["Date","Staff","Description","Origin","Destination","Distance","Amount","Payable","Auth","Paid",""].map((h) => (
                       <th key={h} className="text-left px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{h}</th>
                     ))}
                   </tr>
@@ -284,9 +297,10 @@ function TravelClaimsPage() {
                       <td className="px-4 py-2.5">{r.destination}</td>
                       <td className="px-4 py-2.5 tabular-nums">{(r.distance_km ?? 0).toFixed(2)} km</td>
                       <td className="px-4 py-2.5 tabular-nums font-medium">R {(r.amount ?? 0).toFixed(2)}</td>
+                      <td className="px-4 py-2.5 text-xs whitespace-nowrap">{cycleLabel(r.payment_due_date)}</td>
                       <td className="px-4 py-2.5">
                         <Badge variant="secondary" className={r.authorised ? "bg-success/15 text-success border-success/30" : "bg-muted text-muted-foreground"}>
-                          {r.authorised ? "Yes" : "No"}
+                          {r.authorised ? "Both" : r.management_approved ? "Mgmt only" : r.admin_authorised ? "Admin only" : "No"}
                         </Badge>
                       </td>
                       <td className="px-4 py-2.5">
@@ -314,7 +328,7 @@ function TravelClaimsPage() {
                     <td colSpan={5} className="px-4 py-2.5 text-right font-semibold uppercase text-[11px] tracking-wider text-muted-foreground">Totals</td>
                     <td className="px-4 py-2.5 tabular-nums font-semibold">{totals.km.toFixed(2)} km</td>
                     <td className="px-4 py-2.5 tabular-nums font-semibold">R {totals.amount.toFixed(2)}</td>
-                    <td colSpan={3} />
+                    <td colSpan={4} />
                   </tr>
                 </tfoot>
               </table>
