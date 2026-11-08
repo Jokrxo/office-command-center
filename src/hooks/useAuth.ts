@@ -10,48 +10,34 @@ export function useAuth() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let active = true;
-    let requestId = 0;
-
-    const syncSession = async (sessionUser: User | null) => {
-      if (!active) return;
-      const currentRequest = ++requestId;
-      setUser(sessionUser);
-
-      if (!sessionUser) {
-        setRoles([]);
-        setLoading(false);
-        return;
-      }
-
-      setLoading(true);
-      try {
-        const { data, error } = await supabase
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", sessionUser.id);
-        if (!active || currentRequest !== requestId) return;
-        setRoles(error ? [] : (data ?? []).map((r: { role: Role }) => r.role));
-      } catch {
-        if (active && currentRequest === requestId) setRoles([]);
-      } finally {
-        if (active && currentRequest === requestId) setLoading(false);
-      }
-    };
-
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      setTimeout(() => void syncSession(session?.user ?? null), 0);
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        setTimeout(async () => {
+          const { data } = await supabase
+            .from("user_roles")
+            .select("role")
+            .eq("user_id", session.user.id);
+          setRoles((data ?? []).map((r: { role: Role }) => r.role));
+        }, 0);
+      } else {
+        setRoles([]);
+      }
     });
 
-    supabase.auth.getSession()
-      .then(({ data: { session } }) => syncSession(session?.user ?? null))
-      .catch(() => syncSession(null));
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        const { data } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", session.user.id);
+        setRoles((data ?? []).map((r: { role: Role }) => r.role));
+      }
+      setLoading(false);
+    });
 
-    return () => {
-      active = false;
-      requestId++;
-      sub.subscription.unsubscribe();
-    };
+    return () => sub.subscription.unsubscribe();
   }, []);
 
   return {

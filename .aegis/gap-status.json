@@ -1,8 +1,0 @@
-{
-  "schemaVersion": 1,
-  "repo": "office-command-center",
-  "status": "In Progress",
-  "updatedAt": "2026-10-04T13:30:00Z",
-  "updatedBy": "aegis-hub",
-  "notes": "P1 priority integration bridged on hub (priority-integrations.ts). Full product depth may remain in satellite."
-}

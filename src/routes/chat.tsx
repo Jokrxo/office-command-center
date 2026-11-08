@@ -5,8 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DEV_AGENT_TEAM_STAGES } from "@/lib/stellaAiGuides";
-import { Building2, Send, Bot, User, PhoneCall, Code2 } from "lucide-react";
+import { Building2, Send, Bot, User } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/chat")({
@@ -19,23 +18,12 @@ export const Route = createFileRoute("/chat")({
 
 interface Msg { role: "user" | "assistant"; content: string }
 
-type ChatMode = "support" | "dev" | "voice";
-type DevWorkflow = "quick" | "agent_team";
-
-const chatModes: Array<{ id: ChatMode; label: string; icon: typeof Bot; description: string }> = [
-  { id: "support", label: "Support", icon: Bot, description: "Support guidance and Stella Lumen workflows" },
-  { id: "dev", label: "Dev Query", icon: Code2, description: "Developer resolution and root-cause workflow" },
-  { id: "voice", label: "VoIP Fallback", icon: PhoneCall, description: "Office admin unavailable fallback" },
-];
-
 function ChatPage() {
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "assistant", content: "Hi! I'm the Stella Lumen support assistant. Ask me anything about our workflow, tickets, calls, or system usage." },
+    { role: "assistant", content: "Hi! I'm the Stella Lumen support assistant. Ask me anything about our products or services." },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [mode, setMode] = useState<ChatMode>("support");
-  const [devWorkflow, setDevWorkflow] = useState<DevWorkflow>("quick");
   const sessionId = useRef<string>(crypto.randomUUID());
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -52,14 +40,8 @@ function ChatPage() {
     const { data: faqData } = await supabase.from("faq").select("question,answer").eq("published", true).limit(20);
 
     try {
-      const remoteMode = mode === "dev" ? "dev_query" : mode === "voice" ? "voice_fallback" : "chatbot";
       const { data, error } = await supabase.functions.invoke("ai-assistant", {
-        body: {
-          mode: remoteMode,
-          messages: next,
-          faqs: faqData ?? [],
-          ...(mode === "dev" && { workflow: devWorkflow }),
-        },
+        body: { mode: "chatbot", messages: next, faqs: faqData ?? [] },
       });
       if (error) throw error;
       const reply = (data as { reply?: string }).reply ?? "I couldn't find an answer.";
@@ -91,64 +73,13 @@ function ChatPage() {
 
       <main className="max-w-3xl mx-auto w-full flex-1 flex flex-col px-4 sm:px-6 py-6">
         <Card className="flex-1 flex flex-col overflow-hidden">
-          <div className="border-b border-border px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2">
-              <Bot className="h-5 w-5 text-primary" />
-              <div>
-                <div className="text-sm font-semibold">AI Assistant</div>
-                <div className="text-xs text-muted-foreground">Answers based on our knowledge base</div>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {chatModes.map(({ id, label, icon: Icon, description }) => {
-                const active = mode === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    title={description}
-                    onClick={() => setMode(id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-medium transition ${
-                      active ? "border-primary bg-primary/10 text-primary" : "border-border bg-transparent text-muted-foreground"
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    {label}
-                  </button>
-                );
-              })}
+          <div className="border-b border-border px-4 py-3 flex items-center gap-2">
+            <Bot className="h-5 w-5 text-primary" />
+            <div>
+              <div className="text-sm font-semibold">AI Assistant</div>
+              <div className="text-xs text-muted-foreground">Answers based on our knowledge base</div>
             </div>
           </div>
-          {mode === "dev" && (
-            <div className="border-b border-border px-4 py-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-muted-foreground">Developer workflow</span>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={devWorkflow === "quick" ? "default" : "outline"}
-                  onClick={() => setDevWorkflow("quick")}
-                >
-                  Quick assist
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={devWorkflow === "agent_team" ? "default" : "outline"}
-                  title={DEV_AGENT_TEAM_STAGES.map((stage) => stage.label).join(" → ")}
-                  onClick={() => setDevWorkflow("agent_team")}
-                >
-                  5-stage AI team review
-                </Button>
-              </div>
-              {devWorkflow === "agent_team" && (
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Planner → Architect → Security → QA Agent → Reviewer. Runs five sequential AI
-                  requests; it does not inspect code, run tests, or make changes.
-                </p>
-              )}
-            </div>
-          )}
           <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-[400px] max-h-[60vh]">
             {messages.map((m, i) => (
               <div key={i} className={`flex gap-2 ${m.role === "user" ? "flex-row-reverse" : ""}`}>
@@ -170,7 +101,7 @@ function ChatPage() {
           </div>
           <div className="border-t border-border p-3 flex gap-2">
             <Input
-              placeholder={mode === "voice" ? "Describe the call issue or office admin fallback…" : mode === "dev" ? "Describe the engineering or system issue…" : "Type your question…"}
+              placeholder="Type your question…"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}

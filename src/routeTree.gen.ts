@@ -9,47 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as ChatRouteImport } from './routes/chat'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TicketTokenRouteImport } from './routes/ticket.$token'
-import { Route as AppVoiceTestRouteImport } from './routes/_app.voice-test'
-import { Route as AppTravelRouteImport } from './routes/_app.travel'
-import { Route as AppTrainingRouteImport } from './routes/_app.training'
-import { Route as AppTimesheetsRouteImport } from './routes/_app.timesheets'
-import { Route as AppTicketsRouteImport } from './routes/_app.tickets'
-import { Route as AppRegistersRouteImport } from './routes/_app.registers'
-import { Route as AppQueriesRouteImport } from './routes/_app.queries'
-import { Route as AppProfileRouteImport } from './routes/_app.profile'
-import { Route as AppPerformanceRouteImport } from './routes/_app.performance'
-import { Route as AppObjectivesRouteImport } from './routes/_app.objectives'
-import { Route as AppMeetingsRouteImport } from './routes/_app.meetings'
-import { Route as AppIctRouteImport } from './routes/_app.ict'
-import { Route as AppFlagshipsRouteImport } from './routes/_app.flagships'
-import { Route as AppEmployeesRouteImport } from './routes/_app.employees'
-import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
-import { Route as AppCredentialsRouteImport } from './routes/_app.credentials'
-import { Route as AppClaimsRouteImport } from './routes/_app.claims'
-import { Route as AppCallsRouteImport } from './routes/_app.calls'
-import { Route as AppBudgetRouteImport } from './routes/_app.budget'
-import { Route as AppAuditRouteImport } from './routes/_app.audit'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as AppActionsRouteImport } from './routes/_app.actions'
-import { Route as AppAdminSlaRouteImport } from './routes/_app.admin.sla'
-import { Route as AppAdminFeedbackRouteImport } from './routes/_app.admin.feedback'
+import { Route as AppAuditRouteImport } from './routes/_app.audit'
+import { Route as AppBudgetRouteImport } from './routes/_app.budget'
+import { Route as AppCallsRouteImport } from './routes/_app.calls'
+import { Route as AppClaimsRouteImport } from './routes/_app.claims'
+import { Route as AppCredentialsRouteImport } from './routes/_app.credentials'
+import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppEmployeesRouteImport } from './routes/_app.employees'
+import { Route as AppFlagshipsRouteImport } from './routes/_app.flagships'
+import { Route as AppIctRouteImport } from './routes/_app.ict'
+import { Route as AppMeetingsRouteImport } from './routes/_app.meetings'
+import { Route as AppObjectivesRouteImport } from './routes/_app.objectives'
+import { Route as AppPerformanceRouteImport } from './routes/_app.performance'
+import { Route as AppProfileRouteImport } from './routes/_app.profile'
+import { Route as AppQueriesRouteImport } from './routes/_app.queries'
+import { Route as AppRegistersRouteImport } from './routes/_app.registers'
+import { Route as AppTicketsRouteImport } from './routes/_app.tickets'
+import { Route as AppTimesheetsRouteImport } from './routes/_app.timesheets'
+import { Route as AppTrainingRouteImport } from './routes/_app.training'
+import { Route as AppTravelRouteImport } from './routes/_app.travel'
+import { Route as TicketTokenRouteImport } from './routes/ticket.$token'
 import { Route as AppAdminFaqRouteImport } from './routes/_app.admin.faq'
-import { Route as ApiPublicHooksTwilioVoiceRouteImport } from './routes/api/public/hooks/twilio-voice'
+import { Route as AppAdminFeedbackRouteImport } from './routes/_app.admin.feedback'
+import { Route as AppAdminSlaRouteImport } from './routes/_app.admin.sla'
 import { Route as ApiPublicHooksSlaTickRouteImport } from './routes/api/public/hooks/sla-tick'
+import { Route as ApiPublicHooksTwilioVoiceRouteImport } from './routes/api/public/hooks/twilio-voice'
 
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChatRoute = ChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -57,113 +55,19 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TicketTokenRoute = TicketTokenRouteImport.update({
-  id: '/ticket/$token',
-  path: '/ticket/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppVoiceTestRoute = AppVoiceTestRouteImport.update({
-  id: '/voice-test',
-  path: '/voice-test',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppTravelRoute = AppTravelRouteImport.update({
-  id: '/travel',
-  path: '/travel',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppTrainingRoute = AppTrainingRouteImport.update({
-  id: '/training',
-  path: '/training',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppTimesheetsRoute = AppTimesheetsRouteImport.update({
-  id: '/timesheets',
-  path: '/timesheets',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppTicketsRoute = AppTicketsRouteImport.update({
-  id: '/tickets',
-  path: '/tickets',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppRegistersRoute = AppRegistersRouteImport.update({
-  id: '/registers',
-  path: '/registers',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppQueriesRoute = AppQueriesRouteImport.update({
-  id: '/queries',
-  path: '/queries',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProfileRoute = AppProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPerformanceRoute = AppPerformanceRouteImport.update({
-  id: '/performance',
-  path: '/performance',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppObjectivesRoute = AppObjectivesRouteImport.update({
-  id: '/objectives',
-  path: '/objectives',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppMeetingsRoute = AppMeetingsRouteImport.update({
-  id: '/meetings',
-  path: '/meetings',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppIctRoute = AppIctRouteImport.update({
-  id: '/ict',
-  path: '/ict',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppFlagshipsRoute = AppFlagshipsRouteImport.update({
-  id: '/flagships',
-  path: '/flagships',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppEmployeesRoute = AppEmployeesRouteImport.update({
-  id: '/employees',
-  path: '/employees',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDashboardRoute = AppDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCredentialsRoute = AppCredentialsRouteImport.update({
-  id: '/credentials',
-  path: '/credentials',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppClaimsRoute = AppClaimsRouteImport.update({
-  id: '/claims',
-  path: '/claims',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCallsRoute = AppCallsRouteImport.update({
-  id: '/calls',
-  path: '/calls',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppBudgetRoute = AppBudgetRouteImport.update({
-  id: '/budget',
-  path: '/budget',
+const AppActionsRoute = AppActionsRouteImport.update({
+  id: '/actions',
+  path: '/actions',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAuditRoute = AppAuditRouteImport.update({
@@ -171,14 +75,104 @@ const AppAuditRoute = AppAuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => AppRoute,
 } as any)
-const AppActionsRoute = AppActionsRouteImport.update({
-  id: '/actions',
-  path: '/actions',
+const AppBudgetRoute = AppBudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAdminSlaRoute = AppAdminSlaRouteImport.update({
-  id: '/admin/sla',
-  path: '/admin/sla',
+const AppCallsRoute = AppCallsRouteImport.update({
+  id: '/calls',
+  path: '/calls',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClaimsRoute = AppClaimsRouteImport.update({
+  id: '/claims',
+  path: '/claims',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCredentialsRoute = AppCredentialsRouteImport.update({
+  id: '/credentials',
+  path: '/credentials',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEmployeesRoute = AppEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFlagshipsRoute = AppFlagshipsRouteImport.update({
+  id: '/flagships',
+  path: '/flagships',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIctRoute = AppIctRouteImport.update({
+  id: '/ict',
+  path: '/ict',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMeetingsRoute = AppMeetingsRouteImport.update({
+  id: '/meetings',
+  path: '/meetings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppObjectivesRoute = AppObjectivesRouteImport.update({
+  id: '/objectives',
+  path: '/objectives',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPerformanceRoute = AppPerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQueriesRoute = AppQueriesRouteImport.update({
+  id: '/queries',
+  path: '/queries',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRegistersRoute = AppRegistersRouteImport.update({
+  id: '/registers',
+  path: '/registers',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTicketsRoute = AppTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTimesheetsRoute = AppTimesheetsRouteImport.update({
+  id: '/timesheets',
+  path: '/timesheets',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTrainingRoute = AppTrainingRouteImport.update({
+  id: '/training',
+  path: '/training',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTravelRoute = AppTravelRouteImport.update({
+  id: '/travel',
+  path: '/travel',
+  getParentRoute: () => AppRoute,
+} as any)
+const TicketTokenRoute = TicketTokenRouteImport.update({
+  id: '/ticket/$token',
+  path: '/ticket/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAdminFaqRoute = AppAdminFaqRouteImport.update({
+  id: '/admin/faq',
+  path: '/admin/faq',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAdminFeedbackRoute = AppAdminFeedbackRouteImport.update({
@@ -186,10 +180,15 @@ const AppAdminFeedbackRoute = AppAdminFeedbackRouteImport.update({
   path: '/admin/feedback',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAdminFaqRoute = AppAdminFaqRouteImport.update({
-  id: '/admin/faq',
-  path: '/admin/faq',
+const AppAdminSlaRoute = AppAdminSlaRouteImport.update({
+  id: '/admin/sla',
+  path: '/admin/sla',
   getParentRoute: () => AppRoute,
+} as any)
+const ApiPublicHooksSlaTickRoute = ApiPublicHooksSlaTickRouteImport.update({
+  id: '/api/public/hooks/sla-tick',
+  path: '/api/public/hooks/sla-tick',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicHooksTwilioVoiceRoute =
   ApiPublicHooksTwilioVoiceRouteImport.update({
@@ -197,11 +196,6 @@ const ApiPublicHooksTwilioVoiceRoute =
     path: '/api/public/hooks/twilio-voice',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicHooksSlaTickRoute = ApiPublicHooksSlaTickRouteImport.update({
-  id: '/api/public/hooks/sla-tick',
-  path: '/api/public/hooks/sla-tick',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -228,7 +222,6 @@ export interface FileRoutesByFullPath {
   '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
   '/travel': typeof AppTravelRoute
-  '/voice-test': typeof AppVoiceTestRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/admin/faq': typeof AppAdminFaqRoute
   '/admin/feedback': typeof AppAdminFeedbackRoute
@@ -261,7 +254,6 @@ export interface FileRoutesByTo {
   '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
   '/travel': typeof AppTravelRoute
-  '/voice-test': typeof AppVoiceTestRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/admin/faq': typeof AppAdminFaqRoute
   '/admin/feedback': typeof AppAdminFeedbackRoute
@@ -296,7 +288,6 @@ export interface FileRoutesById {
   '/_app/timesheets': typeof AppTimesheetsRoute
   '/_app/training': typeof AppTrainingRoute
   '/_app/travel': typeof AppTravelRoute
-  '/_app/voice-test': typeof AppVoiceTestRoute
   '/ticket/$token': typeof TicketTokenRoute
   '/_app/admin/faq': typeof AppAdminFaqRoute
   '/_app/admin/feedback': typeof AppAdminFeedbackRoute
@@ -331,7 +322,6 @@ export interface FileRouteTypes {
     | '/timesheets'
     | '/training'
     | '/travel'
-    | '/voice-test'
     | '/ticket/$token'
     | '/admin/faq'
     | '/admin/feedback'
@@ -364,7 +354,6 @@ export interface FileRouteTypes {
     | '/timesheets'
     | '/training'
     | '/travel'
-    | '/voice-test'
     | '/ticket/$token'
     | '/admin/faq'
     | '/admin/feedback'
@@ -398,7 +387,6 @@ export interface FileRouteTypes {
     | '/_app/timesheets'
     | '/_app/training'
     | '/_app/travel'
-    | '/_app/voice-test'
     | '/ticket/$token'
     | '/_app/admin/faq'
     | '/_app/admin/feedback'
@@ -420,25 +408,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat': {
-      id: '/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof ChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app': {
@@ -448,151 +422,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ticket/$token': {
-      id: '/ticket/$token'
-      path: '/ticket/$token'
-      fullPath: '/ticket/$token'
-      preLoaderRoute: typeof TicketTokenRouteImport
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/voice-test': {
-      id: '/_app/voice-test'
-      path: '/voice-test'
-      fullPath: '/voice-test'
-      preLoaderRoute: typeof AppVoiceTestRouteImport
-      parentRoute: typeof AppRoute
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/travel': {
-      id: '/_app/travel'
-      path: '/travel'
-      fullPath: '/travel'
-      preLoaderRoute: typeof AppTravelRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/training': {
-      id: '/_app/training'
-      path: '/training'
-      fullPath: '/training'
-      preLoaderRoute: typeof AppTrainingRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/timesheets': {
-      id: '/_app/timesheets'
-      path: '/timesheets'
-      fullPath: '/timesheets'
-      preLoaderRoute: typeof AppTimesheetsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/tickets': {
-      id: '/_app/tickets'
-      path: '/tickets'
-      fullPath: '/tickets'
-      preLoaderRoute: typeof AppTicketsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/registers': {
-      id: '/_app/registers'
-      path: '/registers'
-      fullPath: '/registers'
-      preLoaderRoute: typeof AppRegistersRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/queries': {
-      id: '/_app/queries'
-      path: '/queries'
-      fullPath: '/queries'
-      preLoaderRoute: typeof AppQueriesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/profile': {
-      id: '/_app/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AppProfileRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/performance': {
-      id: '/_app/performance'
-      path: '/performance'
-      fullPath: '/performance'
-      preLoaderRoute: typeof AppPerformanceRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/objectives': {
-      id: '/_app/objectives'
-      path: '/objectives'
-      fullPath: '/objectives'
-      preLoaderRoute: typeof AppObjectivesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/meetings': {
-      id: '/_app/meetings'
-      path: '/meetings'
-      fullPath: '/meetings'
-      preLoaderRoute: typeof AppMeetingsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/ict': {
-      id: '/_app/ict'
-      path: '/ict'
-      fullPath: '/ict'
-      preLoaderRoute: typeof AppIctRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/flagships': {
-      id: '/_app/flagships'
-      path: '/flagships'
-      fullPath: '/flagships'
-      preLoaderRoute: typeof AppFlagshipsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/employees': {
-      id: '/_app/employees'
-      path: '/employees'
-      fullPath: '/employees'
-      preLoaderRoute: typeof AppEmployeesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/dashboard': {
-      id: '/_app/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AppDashboardRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/credentials': {
-      id: '/_app/credentials'
-      path: '/credentials'
-      fullPath: '/credentials'
-      preLoaderRoute: typeof AppCredentialsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/claims': {
-      id: '/_app/claims'
-      path: '/claims'
-      fullPath: '/claims'
-      preLoaderRoute: typeof AppClaimsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/calls': {
-      id: '/_app/calls'
-      path: '/calls'
-      fullPath: '/calls'
-      preLoaderRoute: typeof AppCallsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/budget': {
-      id: '/_app/budget'
-      path: '/budget'
-      fullPath: '/budget'
-      preLoaderRoute: typeof AppBudgetRouteImport
+    '/_app/actions': {
+      id: '/_app/actions'
+      path: '/actions'
+      fullPath: '/actions'
+      preLoaderRoute: typeof AppActionsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/audit': {
@@ -602,18 +457,144 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAuditRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/actions': {
-      id: '/_app/actions'
-      path: '/actions'
-      fullPath: '/actions'
-      preLoaderRoute: typeof AppActionsRouteImport
+    '/_app/budget': {
+      id: '/_app/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof AppBudgetRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/admin/sla': {
-      id: '/_app/admin/sla'
-      path: '/admin/sla'
-      fullPath: '/admin/sla'
-      preLoaderRoute: typeof AppAdminSlaRouteImport
+    '/_app/calls': {
+      id: '/_app/calls'
+      path: '/calls'
+      fullPath: '/calls'
+      preLoaderRoute: typeof AppCallsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/claims': {
+      id: '/_app/claims'
+      path: '/claims'
+      fullPath: '/claims'
+      preLoaderRoute: typeof AppClaimsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/credentials': {
+      id: '/_app/credentials'
+      path: '/credentials'
+      fullPath: '/credentials'
+      preLoaderRoute: typeof AppCredentialsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/employees': {
+      id: '/_app/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof AppEmployeesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/flagships': {
+      id: '/_app/flagships'
+      path: '/flagships'
+      fullPath: '/flagships'
+      preLoaderRoute: typeof AppFlagshipsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ict': {
+      id: '/_app/ict'
+      path: '/ict'
+      fullPath: '/ict'
+      preLoaderRoute: typeof AppIctRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/meetings': {
+      id: '/_app/meetings'
+      path: '/meetings'
+      fullPath: '/meetings'
+      preLoaderRoute: typeof AppMeetingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/objectives': {
+      id: '/_app/objectives'
+      path: '/objectives'
+      fullPath: '/objectives'
+      preLoaderRoute: typeof AppObjectivesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/performance': {
+      id: '/_app/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof AppPerformanceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/queries': {
+      id: '/_app/queries'
+      path: '/queries'
+      fullPath: '/queries'
+      preLoaderRoute: typeof AppQueriesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/registers': {
+      id: '/_app/registers'
+      path: '/registers'
+      fullPath: '/registers'
+      preLoaderRoute: typeof AppRegistersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/tickets': {
+      id: '/_app/tickets'
+      path: '/tickets'
+      fullPath: '/tickets'
+      preLoaderRoute: typeof AppTicketsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/timesheets': {
+      id: '/_app/timesheets'
+      path: '/timesheets'
+      fullPath: '/timesheets'
+      preLoaderRoute: typeof AppTimesheetsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/training': {
+      id: '/_app/training'
+      path: '/training'
+      fullPath: '/training'
+      preLoaderRoute: typeof AppTrainingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/travel': {
+      id: '/_app/travel'
+      path: '/travel'
+      fullPath: '/travel'
+      preLoaderRoute: typeof AppTravelRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/ticket/$token': {
+      id: '/ticket/$token'
+      path: '/ticket/$token'
+      fullPath: '/ticket/$token'
+      preLoaderRoute: typeof TicketTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/admin/faq': {
+      id: '/_app/admin/faq'
+      path: '/admin/faq'
+      fullPath: '/admin/faq'
+      preLoaderRoute: typeof AppAdminFaqRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/admin/feedback': {
@@ -623,25 +604,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminFeedbackRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/admin/faq': {
-      id: '/_app/admin/faq'
-      path: '/admin/faq'
-      fullPath: '/admin/faq'
-      preLoaderRoute: typeof AppAdminFaqRouteImport
+    '/_app/admin/sla': {
+      id: '/_app/admin/sla'
+      path: '/admin/sla'
+      fullPath: '/admin/sla'
+      preLoaderRoute: typeof AppAdminSlaRouteImport
       parentRoute: typeof AppRoute
-    }
-    '/api/public/hooks/twilio-voice': {
-      id: '/api/public/hooks/twilio-voice'
-      path: '/api/public/hooks/twilio-voice'
-      fullPath: '/api/public/hooks/twilio-voice'
-      preLoaderRoute: typeof ApiPublicHooksTwilioVoiceRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/sla-tick': {
       id: '/api/public/hooks/sla-tick'
       path: '/api/public/hooks/sla-tick'
       fullPath: '/api/public/hooks/sla-tick'
       preLoaderRoute: typeof ApiPublicHooksSlaTickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/twilio-voice': {
+      id: '/api/public/hooks/twilio-voice'
+      path: '/api/public/hooks/twilio-voice'
+      fullPath: '/api/public/hooks/twilio-voice'
+      preLoaderRoute: typeof ApiPublicHooksTwilioVoiceRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -668,7 +649,6 @@ interface AppRouteChildren {
   AppTimesheetsRoute: typeof AppTimesheetsRoute
   AppTrainingRoute: typeof AppTrainingRoute
   AppTravelRoute: typeof AppTravelRoute
-  AppVoiceTestRoute: typeof AppVoiceTestRoute
   AppAdminFaqRoute: typeof AppAdminFaqRoute
   AppAdminFeedbackRoute: typeof AppAdminFeedbackRoute
   AppAdminSlaRoute: typeof AppAdminSlaRoute
@@ -695,7 +675,6 @@ const AppRouteChildren: AppRouteChildren = {
   AppTimesheetsRoute: AppTimesheetsRoute,
   AppTrainingRoute: AppTrainingRoute,
   AppTravelRoute: AppTravelRoute,
-  AppVoiceTestRoute: AppVoiceTestRoute,
   AppAdminFaqRoute: AppAdminFaqRoute,
   AppAdminFeedbackRoute: AppAdminFeedbackRoute,
   AppAdminSlaRoute: AppAdminSlaRoute,

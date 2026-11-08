@@ -1,11 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
-import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/google_maps";
 
 export const lookupDistance = createServerFn({ method: "POST" })
-  .middleware([attachSupabaseAuth, requireSupabaseAuth])
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: { origin: string; destination: string }) => {
     if (!input?.origin?.trim() || !input?.destination?.trim()) {
       throw new Error("Origin and destination are required");

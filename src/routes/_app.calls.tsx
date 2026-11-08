@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AppLayout } from "@/components/AppLayout";
@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Plus, PhoneCall, PhoneIncoming, PhoneOff, PhoneMissed, Radio, Mic } from "lucide-react";
+import { Plus, PhoneCall, PhoneIncoming, PhoneOff, PhoneMissed, Radio } from "lucide-react";
 import { format } from "date-fns";
 
 export const Route = createFileRoute("/_app/calls")({ component: CallsPage });
@@ -78,22 +78,6 @@ function CallsPage() {
     load();
   };
 
-  const engageAiFallback = async (row: Call) => {
-    const followUpNote =
-      "AI-assisted follow-up requested; staff must contact the caller. No live PersonaPlex call was started.";
-    const nextRemarks = row.remarks ? `${row.remarks} | ${followUpNote}` : followUpNote;
-    const { error } = await supabase
-      .from("call_logs")
-      .update({
-        response_status: "in_progress",
-        remarks: nextRemarks,
-      })
-      .eq("id", row.id);
-    if (error) return toast.error(error.message);
-    toast.success("AI-assisted follow-up marked. Staff must contact the caller.");
-    load();
-  };
-
   // Simulate an incoming VoIP call by POSTing to the public webhook with Twilio-shaped payloads.
   const simulate = async () => {
     if (!sim.caller_number) return toast.error("Caller number required");
@@ -156,9 +140,6 @@ function CallsPage() {
       <div className="flex justify-between items-center mb-5">
         <p className="text-sm text-muted-foreground">{rows.length} calls logged</p>
         <div className="flex gap-2">
-          <Button asChild variant="outline">
-            <Link to="/voice-test"><Mic className="h-4 w-4 mr-2" />Test PersonaPlex voice</Link>
-          </Button>
           <Dialog open={simOpen} onOpenChange={setSimOpen}>
             <DialogTrigger asChild>
               <Button variant="outline"><Radio className="h-4 w-4 mr-2" />Simulate incoming call</Button>
@@ -240,17 +221,10 @@ function CallsPage() {
                   <td className="px-4 py-3 text-muted-foreground max-w-xs truncate">{r.looking_for || r.message || "—"}</td>
                   <td className="px-4 py-3 text-xs text-muted-foreground">{r.duration_seconds ? `${r.duration_seconds}s` : "—"}</td>
                   <td className="px-4 py-3">
-                    <div className="flex flex-col gap-2">
-                      {(["pending", "no_response"].includes(r.response_status) || r.call_status === "missed") && (
-                        <Button variant="outline" size="sm" onClick={() => engageAiFallback(r)} className="h-7 px-2 text-[10px]">
-                          Prepare AI follow-up
-                        </Button>
-                      )}
-                      <Select value={r.response_status} onValueChange={(v) => updateStatus(r.id, v)}>
-                        <SelectTrigger className="h-7 w-36 text-xs"><SelectValue /></SelectTrigger>
-                        <SelectContent>{STATUSES.map((s) => <SelectItem key={s} value={s}>{s.replace(/_/g, " ")}</SelectItem>)}</SelectContent>
-                      </Select>
-                    </div>
+                    <Select value={r.response_status} onValueChange={(v) => updateStatus(r.id, v)}>
+                      <SelectTrigger className="h-7 w-36 text-xs"><SelectValue /></SelectTrigger>
+                      <SelectContent>{STATUSES.map((s) => <SelectItem key={s} value={s}>{s.replace(/_/g, " ")}</SelectItem>)}</SelectContent>
+                    </Select>
                   </td>
                 </tr>
               );
