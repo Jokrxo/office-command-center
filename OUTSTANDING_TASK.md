@@ -2,6 +2,8 @@
 
 Generated at the end of the Stage A engagement (2026-12-01). Complements [`docs/README.md`](docs/README.md) and [`docs/discovery/DISCOVERY_REPORT.md`](docs/discovery/DISCOVERY_REPORT.md).
 
+**Updated the same day:** PR #2 merged into `main` (`38bf3eb`); repo `README.md`, `.env.example` and the `typecheck` script added; lint baseline measured (see §5.6).
+
 Legend: ☐ open · ☑ done · ⚠ needs your decision · 🔒 needs a credential or account only you can provide
 
 ---
@@ -10,13 +12,15 @@ Legend: ☐ open · ☑ done · ⚠ needs your decision · 🔒 needs a credenti
 
 | # | Task | Why it is time-boxed | Owner |
 |---|---|---|---|
-| 0.1 | ☐ **Decide: merge `docs/stage-a-discovery` into `main`, or keep it as a branch / PR** | Only possible while a write token is active | You (or ask me and I'll do it) |
-| 0.2 | ☐ **Open the pull request** — <https://github.com/Jokrxo/office-command-center/pull/new/docs/stage-a-discovery> | Same | You (or ask me) |
+| 0.1 | ☑ **Merged into `main`** — merge commit `38bf3eb` | — | Done |
+| 0.2 | ☑ **Pull request** — [#2](https://github.com/Jokrxo/office-command-center/pull/2) opened and merged | — | Done |
 | 0.3 | ⚠ **Consider making the repo private before Phase 0 is complete** — see §1 | This branch publishes a map of exploitable weaknesses | You |
 | 0.4 | ☐ **Revoke `QMS_PAT`** once the branch is where you want it | It currently has write access to this repo | You |
 | 0.5 | ☐ **Delete the invalidated older token** (the first `Jokrxo` PAT, now returning `401`) | Dead credential hygiene | You |
 
-Tasks **I** can still complete before you revoke, on request: merge to `main`, open the PR, add `.env.example` + a `README.md`, add the `typecheck`/`test` script scaffold, add a CI workflow file, and dry-run any of it. These are the only remaining items that need the token; everything else waits on decisions or access.
+Completed before handover: ~~merge to `main`~~ ☑ · ~~open the PR~~ ☑ · ~~`README.md`~~ ☑ · ~~`.env.example`~~ ☑ · ~~`typecheck` script~~ ☑.
+
+Deliberately **not** added: a CI workflow. Any workflow committed today would be red on its first run — `npm ci` cannot work until the lockfile is regenerated (ADR-013, §5.1) and `npm run lint` fails on 2,090 pre-existing prettier errors (§5.6). Adding it would produce a permanently failing check that trains everyone to ignore CI. It is a 20-line file once those two are settled.
 
 ---
 
@@ -98,11 +102,11 @@ Each requires a regression test that proves the hole is closed — see `docs/sec
 | # | Task | Evidence |
 |---|---|---|
 | 5.1 | ☐ Choose **one** package manager; regenerate its lockfile; remove the other (`package-lock.json` is stale, `bun.lockb` unvalidated) | `npm ci` currently fails with `EUSAGE` |
-| 5.2 | ☐ Add `typecheck` (`tsc --noEmit`) and `test` scripts | `package.json` has neither |
-| 5.3 | ☐ Add CI: install → typecheck → lint → unit tests → `wrangler deploy --dry-run` → migration dry-run | No `.github/workflows` |
-| 5.4 | ☐ Add `.env.example` and a real `README.md` (run + deploy instructions, environment matrix) | Neither exists; a new developer cannot deploy |
+| 5.2 | ☑ `typecheck` added (`tsc --noEmit` — verified passing). ☐ `test` still needs a framework and a first spec set | `npm run typecheck` exits 0 |
+| 5.3 | ☐ Add CI: install → typecheck → build → deploy dry-run. **Blocked** until 5.1 (lockfile) and 5.6 (lint) are resolved, otherwise the first run fails | No `.github/workflows` |
+| 5.4 | ☑ `.env.example` and `README.md` added (setup, scripts, routes, env matrix, deploy pointers). ☐ Staging/production environment matrix still needed (`docs/operations/DEPLOYMENT_AND_ROLLBACK.md` §3) | Files exist at repo root |
 | 5.5 | ☐ Stop committing `.env` (add to `.gitignore`) | `.env` is tracked with a live project ref |
-| 5.6 | ☐ Re-enable `@typescript-eslint/no-unused-vars` and delete the dead code it then reveals (`_l()` hack, unused `zod`/`react-hook-form`) | `eslint.config.js` disables it |
+| 5.6 | ☐ Make lint pass, then re-enable `@typescript-eslint/no-unused-vars` and delete the dead code it reveals (`_l()` hack, unused `zod`/`react-hook-form`). **Measured baseline: `npx eslint .` → 2,104 problems, of which 2,090 are `prettier/prettier` formatting errors** — a `prettier --write .` sweep plus review is the first step | `eslint.config.js` disables the rule; lint currently fails |
 | 5.7 | ☐ Fix `routes/__root.tsx` metadata ("Lovable App" title/author/og) | Shipped brand is wrong |
 | 5.8 | ☐ Establish a test baseline before touching behaviour (claims sign-off, SLA computation, magic-link read, audit diff) | `docs/testing/REGRESSION_AND_TEST_STRATEGY.md` §2–4 |
 
