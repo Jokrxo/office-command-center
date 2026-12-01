@@ -30,6 +30,7 @@ import { Route as AppPerformanceRouteImport } from './routes/_app.performance'
 import { Route as AppProfileRouteImport } from './routes/_app.profile'
 import { Route as AppQueriesRouteImport } from './routes/_app.queries'
 import { Route as AppRegistersRouteImport } from './routes/_app.registers'
+import { Route as AppReportsRouteImport } from './routes/_app.reports'
 import { Route as AppTicketsRouteImport } from './routes/_app.tickets'
 import { Route as AppTimesheetsRouteImport } from './routes/_app.timesheets'
 import { Route as AppTrainingRouteImport } from './routes/_app.training'
@@ -145,6 +146,11 @@ const AppRegistersRoute = AppRegistersRouteImport.update({
   path: '/registers',
   getParentRoute: () => AppRoute,
 } as any)
+const AppReportsRoute = AppReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTicketsRoute = AppTicketsRouteImport.update({
   id: '/tickets',
   path: '/tickets',
@@ -218,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AppProfileRoute
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
+  '/reports': typeof AppReportsRoute
   '/tickets': typeof AppTicketsRoute
   '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
@@ -250,6 +257,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AppProfileRoute
   '/queries': typeof AppQueriesRoute
   '/registers': typeof AppRegistersRoute
+  '/reports': typeof AppReportsRoute
   '/tickets': typeof AppTicketsRoute
   '/timesheets': typeof AppTimesheetsRoute
   '/training': typeof AppTrainingRoute
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   '/_app/profile': typeof AppProfileRoute
   '/_app/queries': typeof AppQueriesRoute
   '/_app/registers': typeof AppRegistersRoute
+  '/_app/reports': typeof AppReportsRoute
   '/_app/tickets': typeof AppTicketsRoute
   '/_app/timesheets': typeof AppTimesheetsRoute
   '/_app/training': typeof AppTrainingRoute
@@ -318,6 +327,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/queries'
     | '/registers'
+    | '/reports'
     | '/tickets'
     | '/timesheets'
     | '/training'
@@ -350,6 +360,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/queries'
     | '/registers'
+    | '/reports'
     | '/tickets'
     | '/timesheets'
     | '/training'
@@ -383,6 +394,7 @@ export interface FileRouteTypes {
     | '/_app/profile'
     | '/_app/queries'
     | '/_app/registers'
+    | '/_app/reports'
     | '/_app/tickets'
     | '/_app/timesheets'
     | '/_app/training'
@@ -555,6 +567,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRegistersRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/reports': {
+      id: '/_app/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AppReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/tickets': {
       id: '/_app/tickets'
       path: '/tickets'
@@ -645,6 +664,7 @@ interface AppRouteChildren {
   AppProfileRoute: typeof AppProfileRoute
   AppQueriesRoute: typeof AppQueriesRoute
   AppRegistersRoute: typeof AppRegistersRoute
+  AppReportsRoute: typeof AppReportsRoute
   AppTicketsRoute: typeof AppTicketsRoute
   AppTimesheetsRoute: typeof AppTimesheetsRoute
   AppTrainingRoute: typeof AppTrainingRoute
@@ -671,6 +691,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppProfileRoute: AppProfileRoute,
   AppQueriesRoute: AppQueriesRoute,
   AppRegistersRoute: AppRegistersRoute,
+  AppReportsRoute: AppReportsRoute,
   AppTicketsRoute: AppTicketsRoute,
   AppTimesheetsRoute: AppTimesheetsRoute,
   AppTrainingRoute: AppTrainingRoute,
